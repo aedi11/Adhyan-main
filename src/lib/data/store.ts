@@ -847,19 +847,39 @@ export interface PreviewVariant {
   explanation?: string;
 }
 
+/**
+ * Sample variants for the teacher preview, all genuinely different: draws
+ * seeds until it has `count` versions with distinct wording (different values,
+ * or a different true/false statement), preferring a new value set first and
+ * a new format second. Falls back to distinct formats/option orders only when
+ * the question has nothing else that can change.
+ */
 export function previewVariants(questionId: string, count = 3): PreviewVariant[] {
   const q = getQuestion(questionId);
   if (!q) return [];
-  return Array.from({ length: count }).map((_, i) => {
-    const v = generateVariant(q, hashSeed("preview", questionId, i, Date.now()));
-    return {
-      prompt: v.prompt,
-      renderedType: v.renderedType,
-      options: v.options,
-      correctAnswer: answerKeyToText(v),
-      explanation: v.explanation,
-    };
-  });
+  const start = Date.now();
+  const picked: QuestionVariant[] = [];
+  const seenPrompt = new Set<string>();
+  const seenShape = new Set<string>();
+  const shape = (v: QuestionVariant) =>
+    `${v.renderedType}|${v.prompt}|${(v.options ?? []).map((o) => o.text).join("~")}`;
+  // Pass 1: distinct wording. Pass 2: distinct format / option order.
+  for (const pass of [1, 2]) {
+    for (let i = 0; i < 200 && picked.length < count; i++) {
+      const v = generateVariant(q, hashSeed("preview", questionId, pass, i, start));
+      if (pass === 1 ? seenPrompt.has(v.prompt) : seenShape.has(shape(v))) continue;
+      seenPrompt.add(v.prompt);
+      seenShape.add(shape(v));
+      picked.push(v);
+    }
+  }
+  return picked.map((v) => ({
+    prompt: v.prompt,
+    renderedType: v.renderedType,
+    options: v.options,
+    correctAnswer: answerKeyToText(v),
+    explanation: v.explanation,
+  }));
 }
 
 export function resetDemo() {
