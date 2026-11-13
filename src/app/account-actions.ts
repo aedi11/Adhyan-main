@@ -4,8 +4,11 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireUser, signIn, signOut, signUp } from "@/lib/server/auth";
+import { razorpayConfig, verifyPaymentSignature } from "@/lib/server/razorpay";
 import {
   completeSimulatedPurchase,
+  fulfilOrder,
+  startPayment,
   getCourseOffer,
   saveAnswers,
   startTest,
@@ -137,8 +140,58 @@ const PLANS: Plan[] = ["full", "part_pass", "part_topic", "bundle"];
 export async function purchaseAction(courseId: string, plan: Plan, topicId: string) {
   const user = await requireUser();
   if (!getCourseOffer(courseId) || !PLANS.includes(plan)) redirect("/learn");
+  // With real payments configured, nothing may unlock without a verified payment.
+  if (razorpayConfig()) redirect(`/checkout/${courseId}?plan=${plan}`);
   await completeSimulatedPurchase(user, courseId, plan, topicId);
   revalidatePath(`/learn/${courseId}`);
   const mode = plan === "part_pass" || plan === "part_topic" ? "part" : "full";
   redirect(`/learn/${courseId}?mode=${mode}&purchased=${plan}`);
+}
+
+// ───────────────────────── Razorpay ─────────────────────────
+
+export type BeginPaymentResult =
+  | { kind: "redirect"; to: string }
+  | { kind: "razorpay"; orderId: string; amountPaise: number; keyId: string; description: string; name: string; email: string; contact: string }
+  | { kind: "simulated" }
+  | { kind: "error"; message: string };
+
+const testsHref = (courseId: string, plan: Plan) =>
+  `/learn/${courseId}?mode=${plan === "part_pass" || plan === "part_topic" ? "part" : "full"}&purchased=${plan}`;
+
+/** Step 1: create a Razorpay order for the server-computed amount. */
+export async function beginPaymentAction(courseId: string, plan: Plan, topicId: string): Promise<BeginPaymentResult> {
+  const user = await requireUser();
+  if (!getCourseOffer(courseId) || !PLANS.includes(plan)) return { kind: "error", message: "Unknown plan." };
+  try {
+    const r = await startPayment(user, courseId, plan, topicId);
+    if (r.kind === "owned" || r.kind === "free") {
+      revalidatePath(`/learn/${courseId}`);
+      return { kind: "redirect", to: testsHref(courseId, plan) };
+    }
+    if (r.kind === "simulated") return { kind: "simulated" };
+    return { ...r, name: user.fullName, email: user.email, contact: user.mobile };
+  } catch (e) {
+    console.error("beginPaymentAction failed", e);
+    return { kind: "error", message: "Could not start the payment. Please try again." };
+  }
+}
+
+/** Step 2: Razorpay Checkout succeeded — verify the signature, then unlock. */
+export async function confirmPaymentAction(
+  orderId: string,
+  paymentId: string,
+  signature: string,
+): Promise<{ ok: true; to: string } | { ok: false; message: string }> {
+  const user = await requireUser();
+  if (!verifyPaymentSignature(orderId, paymentId, signature)) {
+    return { ok: false, message: "Payment could not be verified. If money was deducted, it will be confirmed automatically within a few minutes." };
+  }
+  const { repo } = await import("@/lib/server/repo");
+  const order = await repo().getOrder(orderId);
+  if (!order || order.userId !== user.id) return { ok: false, message: "Order not found." };
+  await fulfilOrder(orderId, paymentId);
+  revalidatePath(`/learn/${order.courseId}`);
+  revalidatePath("/dashboard");
+  return { ok: true, to: testsHref(order.courseId, order.plan) };
 }

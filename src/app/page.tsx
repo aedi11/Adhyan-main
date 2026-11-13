@@ -273,6 +273,12 @@ export default async function LandingPage() {
       <footer className="border-t">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-muted-foreground sm:px-6">
           <Brand />
+          <nav className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/terms" className="hover:text-foreground">Terms</Link>
+            <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
+            <Link href="/refunds" className="hover:text-foreground">Refunds</Link>
+            <Link href="/contact" className="hover:text-foreground">Contact</Link>
+          </nav>
           <p>© {new Date().getFullYear()} Adhyan · Enhanced Learning</p>
         </div>
       </footer>

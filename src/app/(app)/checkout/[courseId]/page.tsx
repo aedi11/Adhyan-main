@@ -9,7 +9,7 @@ import { requireUser } from "@/lib/server/auth";
 import { getAccess, getCourseOffer, quote, topicTitle, type Quote } from "@/lib/server/tests";
 import type { Plan } from "@/lib/server/repo";
 import { ELL1000_TOPICS } from "@/lib/data/ell1000";
-import { purchaseAction } from "@/app/account-actions";
+import { razorpayConfig } from "@/lib/server/razorpay";
 import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Checkout · Adhyan" };
@@ -30,6 +30,7 @@ export default async function CheckoutPage({
   const offer = getCourseOffer(courseId);
   if (!offer) notFound();
   const access = await getAccess(user, courseId);
+  const rzp = razorpayConfig();
 
   const plan: Plan = PLANS.includes(sp.plan as Plan) ? (sp.plan as Plan) : "bundle";
   // Default topic for a single Part Test: the one asked for, else the first not yet owned.
@@ -212,13 +213,26 @@ export default async function CheckoutPage({
               </Link>
             </Button>
           ) : (
-            <form action={purchaseAction.bind(null, offer.id, plan, plan === "part_topic" ? topicId : "")} className="mt-5">
-              <PayButton amount={selected.payable} />
-            </form>
+            <div className="mt-5">
+              <PayButton
+                amount={selected.payable}
+                courseId={offer.id}
+                plan={plan}
+                topicId={plan === "part_topic" ? topicId : ""}
+              />
+            </div>
           )}
           <p className="mt-4 flex gap-2 rounded-lg bg-surface-muted p-3 text-xs text-muted-foreground">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            Test mode: no money is charged. Online payment (UPI / cards) will be enabled at launch.
+            {!rzp
+              ? "Test mode: no money is charged. Online payment (UPI / cards) will be enabled at launch."
+              : rzp.live
+                ? "Secure payment by Razorpay: UPI, cards, netbanking and wallets."
+                : "Razorpay test mode: use Razorpay's test card or UPI; no real money is charged."}
+          </p>
+          <p className="mt-3 text-center text-xs text-muted-foreground">
+            By paying you agree to the <Link href="/terms" className="underline">Terms</Link> and{" "}
+            <Link href="/refunds" className="underline">Refund policy</Link> (all sales are final).
           </p>
         </Card>
       </div>

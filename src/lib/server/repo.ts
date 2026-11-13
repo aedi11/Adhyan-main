@@ -66,6 +66,18 @@ export interface Purchase {
   createdAt: string;
 }
 
+export interface PaymentOrder {
+  orderId: string; // Razorpay order_…
+  userId: string;
+  courseId: string;
+  plan: Plan;
+  topicId: string;
+  amountInr: number;
+  status: "created" | "paid";
+  paymentId?: string;
+  createdAt: string;
+}
+
 export interface Repo {
   saveProfile(p: UserProfile): Promise<void>;
   getProfile(id: string): Promise<UserProfile | null>;
@@ -84,6 +96,11 @@ export interface Repo {
   listAllAttempts(): Promise<Omit<TestAttempt, "variants" | "answers" | "outcomes">[]>;
   listPurchases(): Promise<Purchase[]>;
   addPurchase(p: Purchase): Promise<void>;
+
+  createOrder(o: PaymentOrder): Promise<void>;
+  getOrder(orderId: string): Promise<PaymentOrder | null>;
+  /** created → paid, exactly once. Returns false if it was already paid. */
+  markOrderPaid(orderId: string, paymentId: string): Promise<boolean>;
 }
 
 // ───────────────────────── Local JSON implementation ─────────────────────────
@@ -92,6 +109,7 @@ interface LocalData {
   profiles: Record<string, UserProfile>;
   attempts: Record<string, TestAttempt>;
   purchases: Purchase[];
+  orders?: Record<string, PaymentOrder>;
 }
 
 const DATA_DIR = path.join(process.cwd(), ".data");
@@ -162,6 +180,21 @@ const localRepo: Repo = {
   async addPurchase(p) {
     load().purchases.push(p);
     persist();
+  },
+  async createOrder(o) {
+    (load().orders ??= {})[o.orderId] = o;
+    persist();
+  },
+  async getOrder(orderId) {
+    return load().orders?.[orderId] ?? null;
+  },
+  async markOrderPaid(orderId, paymentId) {
+    const o = load().orders?.[orderId];
+    if (!o || o.status === "paid") return false;
+    o.status = "paid";
+    o.paymentId = paymentId;
+    persist();
+    return true;
   },
   async listProfiles() {
     return Object.values(load().profiles).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -360,6 +393,46 @@ const supabaseRepo: Repo = {
         reference: p.reference,
       }),
     );
+  },
+  async createOrder(o) {
+    check(
+      await sb().from("payment_orders").insert({
+        order_id: o.orderId,
+        user_id: o.userId,
+        course_id: o.courseId,
+        plan: o.plan,
+        topic_id: o.topicId,
+        amount_inr: o.amountInr,
+        status: o.status,
+      }),
+    );
+  },
+  async getOrder(orderId) {
+    const r = check(await sb().from("payment_orders").select("*").eq("order_id", orderId).maybeSingle());
+    if (!r) return null;
+    return {
+      orderId: r.order_id,
+      userId: r.user_id,
+      courseId: r.course_id,
+      plan: r.plan,
+      topicId: r.topic_id ?? "",
+      amountInr: r.amount_inr,
+      status: r.status,
+      paymentId: r.payment_id ?? undefined,
+      createdAt: r.created_at,
+    };
+  },
+  async markOrderPaid(orderId, paymentId) {
+    // Conditional update: only one caller (checkout handler or webhook) wins.
+    const rows = check(
+      await sb()
+        .from("payment_orders")
+        .update({ status: "paid", payment_id: paymentId, paid_at: new Date().toISOString() })
+        .eq("order_id", orderId)
+        .eq("status", "created")
+        .select("order_id"),
+    );
+    return (rows as unknown[]).length > 0;
   },
   async listProfiles() {
     const rows = check(await sb().from("profiles").select("*").order("created_at", { ascending: false }));

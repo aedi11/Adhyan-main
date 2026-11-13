@@ -21,6 +21,7 @@ import { ELL100_TEST_COUNT, TEST_QUESTION_COUNT } from "@/lib/data/ell100-topics
 import { TEST_DURATION_SEC } from "@/lib/config";
 import { repo, type Plan, type Purchase, type QuestionOutcome, type TestAttempt, type TestKind } from "./repo";
 import type { SessionUser } from "./auth";
+import { createRazorpayOrder, razorpayConfig } from "./razorpay";
 
 // ───────────────────────── Course offer ─────────────────────────
 
@@ -191,6 +192,79 @@ export async function completeSimulatedPurchase(
     reference: `SIM-${crypto.randomBytes(5).toString("hex").toUpperCase()}`,
     createdAt: new Date().toISOString(),
   });
+}
+
+export type StartPayment =
+  | { kind: "owned" }
+  | { kind: "free" } // nothing to pay after credits: recorded directly
+  | { kind: "razorpay"; orderId: string; amountPaise: number; keyId: string; description: string }
+  | { kind: "simulated" }; // no Razorpay keys configured (local dev)
+
+/**
+ * Begin paying for a plan. The amount is always recomputed here from the
+ * plan, the student's purchases and credits — never taken from the browser.
+ */
+export async function startPayment(
+  user: SessionUser,
+  courseId: string,
+  plan: Plan,
+  topicId = "",
+): Promise<StartPayment> {
+  const offer = getCourseOffer(courseId);
+  if (!offer) throw new Error("Course not found");
+  if (plan === "part_topic" && !TOPIC_TITLE.has(topicId)) throw new Error("Topic not found");
+  const q = quote(offer, await getAccess(user, courseId), plan, plan === "part_topic" ? topicId : "");
+  if (q.owned) return { kind: "owned" };
+  if (q.payable <= 0) {
+    await completeSimulatedPurchase(user, courseId, plan, q.topicId);
+    return { kind: "free" };
+  }
+  const cfg = razorpayConfig();
+  if (!cfg) return { kind: "simulated" };
+
+  const order = await createRazorpayOrder(q.payable, `adh_${Date.now().toString(36)}`, {
+    user_id: user.id,
+    course_id: courseId,
+    plan,
+    topic_id: q.topicId,
+  });
+  await repo().createOrder({
+    orderId: order.id,
+    userId: user.id,
+    courseId,
+    plan,
+    topicId: q.topicId,
+    amountInr: q.payable,
+    status: "created",
+    createdAt: new Date().toISOString(),
+  });
+  return {
+    kind: "razorpay",
+    orderId: order.id,
+    amountPaise: order.amount,
+    keyId: cfg.keyId,
+    description: plan === "part_topic" ? `Part Test: ${topicTitle(q.topicId)}` : q.name,
+  };
+}
+
+/**
+ * Unlock what a paid Razorpay order bought. Idempotent: the checkout handler
+ * and the webhook may both call it; only the first one records the purchase.
+ */
+export async function fulfilOrder(orderId: string, paymentId: string): Promise<"done" | "already" | "unknown"> {
+  const order = await repo().getOrder(orderId);
+  if (!order) return "unknown";
+  if (!(await repo().markOrderPaid(orderId, paymentId))) return "already";
+  await repo().addPurchase({
+    userId: order.userId,
+    courseId: order.courseId,
+    plan: order.plan,
+    topicId: order.topicId,
+    amountInr: order.amountInr,
+    reference: paymentId,
+    createdAt: new Date().toISOString(),
+  });
+  return "done";
 }
 
 export type TestStatus = "not_started" | "in_progress" | "completed";
