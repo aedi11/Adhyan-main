@@ -226,6 +226,47 @@ export async function exchangeCode(code: string): Promise<boolean> {
   return !error;
 }
 
+/**
+ * "Forgot password": email a reset link. Always reports success so the form
+ * can't be used to discover which emails have accounts.
+ */
+export async function requestPasswordReset(emailRaw: string): Promise<AuthResult> {
+  const email = emailRaw.trim().toLowerCase();
+  if (!supabaseConfig()) {
+    return { ok: false, error: "Password reset by email is not available on this server." };
+  }
+  const { error } = await (await supabaseAuthClient()).auth.resetPasswordForEmail(email, {
+    redirectTo: `${await siteOrigin()}/account?reset=1`,
+  });
+  if (error && /rate limit|security purposes/i.test(error.message)) {
+    return { ok: false, error: "Too many requests. Please wait a minute and try again." };
+  }
+  return { ok: true };
+}
+
+/** Set a new password for the signed-in user. */
+export async function changePassword(userId: string, newPassword: string): Promise<AuthResult> {
+  if (supabaseConfig()) {
+    const { error } = await (await supabaseAuthClient()).auth.updateUser({ password: newPassword });
+    if (error) {
+      return {
+        ok: false,
+        error: /different from the old/i.test(error.message)
+          ? "The new password must be different from your current one."
+          : error.message,
+      };
+    }
+    return { ok: true };
+  }
+  const db = authDb();
+  const user = db.users.find((u) => u.id === userId);
+  if (!user) return { ok: false, error: "Account not found." };
+  user.salt = crypto.randomBytes(16).toString("hex");
+  user.hash = hashPassword(newPassword, user.salt);
+  saveAuthDb();
+  return { ok: true };
+}
+
 /** Verify an emailed token hash (works across devices) and start a session. */
 export async function verifyEmailToken(tokenHash: string, type: EmailOtpType): Promise<boolean> {
   if (!supabaseConfig()) return false;
@@ -239,11 +280,14 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   let email = "";
   let fallbackName = "";
   if (supabaseConfig()) {
-    const { data } = await (await supabaseAuthClient()).auth.getUser();
-    if (!data.user) return null;
-    id = data.user.id;
-    email = data.user.email ?? "";
-    fallbackName = (data.user.user_metadata?.full_name as string | undefined) ?? "";
+    // getClaims() verifies the session JWT locally against the project's
+    // published signing keys (ES256): no round trip to Supabase Auth per page.
+    const { data } = await (await supabaseAuthClient()).auth.getClaims();
+    const claims = data?.claims;
+    if (!claims?.sub) return null;
+    id = claims.sub;
+    email = (claims.email as string | undefined) ?? "";
+    fallbackName = ((claims.user_metadata as { full_name?: string } | undefined)?.full_name) ?? "";
   } else {
     id = await localSessionUserId();
     if (!id) return null;

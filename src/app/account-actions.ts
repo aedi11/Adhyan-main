@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { requireUser, signIn, signOut, signUp } from "@/lib/server/auth";
+import { changePassword, requestPasswordReset, requireUser, signIn, signOut, signUp } from "@/lib/server/auth";
 import { razorpayConfig, verifyPaymentSignature } from "@/lib/server/razorpay";
 import {
   completeSimulatedPurchase,
@@ -99,6 +99,29 @@ export async function loginAction(_prev: FormState, form: FormData): Promise<For
   }
   if (!res.ok) return { error: res.error, values: { email } };
   redirect(safeNext(form.get("next")));
+}
+
+export async function forgotPasswordAction(_prev: FormState, form: FormData): Promise<FormState> {
+  const email = String(form.get("email") ?? "").trim();
+  if (!z.string().email().safeParse(email).success) {
+    return { error: "Enter the email address you registered with.", values: { email } };
+  }
+  const res = await requestPasswordReset(email);
+  if (!res.ok) return { error: res.error, values: { email } };
+  return {
+    notice: `If an account exists for ${email}, we've emailed a link to reset the password. Check your inbox and spam folder.`,
+  };
+}
+
+export async function changePasswordAction(_prev: FormState, form: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const password = String(form.get("password") ?? "");
+  const confirm = String(form.get("confirm") ?? "");
+  if (password.length < 8) return { fieldErrors: { password: "Use at least 8 characters." } };
+  if (password !== confirm) return { fieldErrors: { confirm: "Passwords do not match." } };
+  const res = await changePassword(user.id, password);
+  if (!res.ok) return { error: res.error };
+  return { notice: "Your password has been updated." };
 }
 
 export async function logoutAction() {

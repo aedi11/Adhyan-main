@@ -31,6 +31,11 @@ export function LoginForm({ next, notice }: { next: string; notice?: string }) {
         <input id="password" name="password" type="password" autoComplete="current-password" required
           className={inputClass} />
       </Field>
+      <p className="-mt-2 text-right text-sm">
+        <Link href="/forgot-password" className="text-primary hover:underline">
+          Forgot password?
+        </Link>
+      </p>
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
         {pending ? <><Loader2 className="h-4 w-4 animate-spin" /> Signing in…</> : "Log in"}
       </Button>

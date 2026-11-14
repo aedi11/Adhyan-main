@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import crypto from "node:crypto";
 import type { PublicVariant } from "@/lib/domain/types";
 import { generateVariant, hashSeed, toPublicVariant } from "@/lib/domain/transform";
@@ -93,6 +94,11 @@ export const topicTitle = (id: string) => TOPIC_TITLE.get(id) ?? "Other";
 
 // ───────────────────────── Access & plans ─────────────────────────
 
+// One read per request: the dashboard needs attempts and purchases in several
+// places, so memoise them for the duration of a server render.
+const attemptsOf = cache((userId: string, courseId: string) => repo().listAttempts(userId, courseId));
+const purchasesOf = cache((userId: string, courseId: string) => repo().listUserPurchases(userId, courseId));
+
 export interface Access {
   full: boolean; // all 10 Full Tests
   partAll: boolean; // every topic's Part Test
@@ -102,7 +108,7 @@ export interface Access {
 
 /** What a student owns for a course. Admins own everything. */
 export async function getAccess(user: SessionUser, courseId: string): Promise<Access> {
-  const purchases = await repo().listUserPurchases(user.id, courseId);
+  const purchases = await purchasesOf(user.id, courseId);
   const has = (p: Plan) => purchases.some((x) => x.plan === p);
   return {
     full: user.isAdmin || has("full") || has("bundle"),
@@ -313,8 +319,10 @@ function card(
 export async function listTests(user: SessionUser, courseId: string) {
   const offer = getCourseOffer(courseId);
   if (!offer) return null;
-  const access = await getAccess(user, courseId);
-  const attempts = await repo().listAttempts(user.id, courseId);
+  const [access, attempts] = await Promise.all([
+    getAccess(user, courseId),
+    attemptsOf(user.id, courseId),
+  ]);
 
   const tests: TestCard[] = Array.from({ length: offer.testCount }, (_, index) => {
     const trial = !access.full && index < offer.trialTests;
@@ -677,7 +685,7 @@ export interface PerformanceSummary {
 
 export async function getPerformance(user: SessionUser, courseId: string): Promise<PerformanceSummary> {
   const offer = getCourseOffer(courseId)!;
-  const all = await repo().listAttempts(user.id, courseId);
+  const all = await attemptsOf(user.id, courseId);
   const done = all.filter((a) => a.status === "submitted" && a.outcomes);
   const outcomes = done.flatMap((a) => a.outcomes!);
   const attempted = outcomes.filter((o) => o.status !== "skipped");

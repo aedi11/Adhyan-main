@@ -28,7 +28,9 @@ export async function proxy(request: NextRequest) {
         },
       },
     });
-    await supabase.auth.getUser();
+    // Refreshes an expired session cookie; verifies the JWT locally (no extra
+    // round trip to Supabase Auth on every request).
+    await supabase.auth.getClaims();
   } catch (e) {
     console.error("proxy: Supabase session refresh failed", e);
     return NextResponse.next();

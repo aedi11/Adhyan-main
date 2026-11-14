@@ -108,6 +108,14 @@ export function AppHeader({
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                   {user.meta && <p className="mt-1 text-xs text-muted-foreground">{user.meta}</p>}
                 </div>
+                <Link
+                  href="/account"
+                  role="menuitem"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex w-full items-center gap-2 px-4 py-2.5 text-sm hover:bg-surface-muted"
+                >
+                  <UserRound className="h-4 w-4 text-muted-foreground" /> My account
+                </Link>
                 <form action={logoutAction}>
                   <button
                     type="submit"
