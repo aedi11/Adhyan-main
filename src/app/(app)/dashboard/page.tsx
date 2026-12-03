@@ -8,7 +8,7 @@ import { DonutChart } from "@/components/charts";
 import { Meter, PROFICIENCY_BAR, ProficiencyBadge, formatDuration } from "@/components/tests/bits";
 import { StartTestButton } from "@/components/tests/start-test-button";
 import { requireUser } from "@/lib/server/auth";
-import { ELL_OFFER, getPerformance, listTests } from "@/lib/server/tests";
+import { defaultCourseFor, getPerformance, listCourses, listTests } from "@/lib/server/tests";
 import { startTestAction } from "@/app/account-actions";
 import { APP_MODE } from "@/lib/config";
 import { cn } from "@/lib/utils";
@@ -21,13 +21,13 @@ const DONUT = {
   todo: "#14b8c4",
 };
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ course?: string }> }) {
   if (APP_MODE !== "tests") redirect("/learn");
   const user = await requireUser();
-  const [perf, listing] = await Promise.all([
-    getPerformance(user, ELL_OFFER.id),
-    listTests(user, ELL_OFFER.id),
-  ]);
+  const sp = await searchParams;
+  const visible = listCourses(user);
+  const courseId = sp.course && visible.some((c) => c.id === sp.course) ? sp.course : await defaultCourseFor(user);
+  const [perf, listing] = await Promise.all([getPerformance(user, courseId), listTests(user, courseId)]);
   const { tests, paid, offer } = listing!;
   const firstName = user.fullName.split(" ")[0];
 
@@ -48,6 +48,25 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      {visible.length > 1 && (
+        <nav aria-label="Course" className="flex flex-wrap gap-2">
+          {visible.map((c) => (
+            <Link
+              key={c.id}
+              href={`/dashboard?course=${c.id}`}
+              aria-current={c.id === offer.id ? "page" : undefined}
+              className={cn(
+                "rounded-full px-3 py-1 text-xs font-medium",
+                c.id === offer.id
+                  ? "bg-primary text-primary-foreground"
+                  : "border text-muted-foreground hover:border-primary/40",
+              )}
+            >
+              {c.title}
+            </Link>
+          ))}
+        </nav>
+      )}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* Left column: welcome + tiles */}
         <div className="flex flex-col gap-6">
@@ -84,7 +103,7 @@ export default async function DashboardPage() {
         <Card className="p-6">
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">Topic proficiency</h2>
-            <Link href="/analytics" className="text-sm font-medium text-primary hover:underline">
+            <Link href={`/analytics?course=${offer.id}`} className="text-sm font-medium text-primary hover:underline">
               All topics
             </Link>
           </div>
@@ -145,7 +164,7 @@ export default async function DashboardPage() {
             <p className="px-6 pb-6 text-sm text-muted-foreground">Your top results will be listed here.</p>
           )}
           <div className="border-t px-6 py-3 text-center">
-            <Link href="/analytics" className="inline-flex items-center gap-1 text-sm font-medium text-primary">
+            <Link href={`/analytics?course=${offer.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-primary">
               View all <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

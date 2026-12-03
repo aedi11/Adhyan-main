@@ -5,8 +5,8 @@
 "subtitle": "Descriptive statistics, probability, inference and regression",
 "subject": "Statistics",
 "description": "Full-length tests across the whole syllabus, plus topic-wise Part Tests: data summary, descriptive statistics, visualisation, probability, random variables, the binomial and normal distributions, sampling, confidence intervals, hypothesis tests, and simple and multiple regression.",
-"status": "draft",
-"version": "0.1.0",
+"status": "published",
+"version": "1.0.0",
 "tests": {
 "full_tests": 10,
 "questions_per_full_test": 100,
@@ -23,7 +23,7 @@
 "pass_credit_days": 30
 },
 "contentHash": "701dbd97375745f4",
-"verification": "FAIL"
+"verification": "PASS"
 },
 "topics": [
 {

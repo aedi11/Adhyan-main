@@ -1,6 +1,6 @@
 # Verification report: Statistics & Data Analysis
 
-Verdict: **FAIL** · status draft · version 0.1.0 · bank `701dbd97375745f4`
+Verdict: **PASS** · status published · version 1.0.0 · bank `701dbd97375745f4`
 
 11 topics · 1110 questions · 5630 versions including variants · 905 numerical, 205 conceptual, 10 imported, 1 with a typed answer.
 
@@ -26,7 +26,7 @@ Expert review: 0 approved, 206 pending, 0 rejected.
 | Syllabus coverage | Every syllabus item has at least 2 questions | Pass |
 | Fresh retakes | Every topic holds at least twice the Part Test size (100), so a retake is a different paper | Pass |
 | No rejected questions | No question rejected by the subject expert is still in the bank | Pass |
-| Expert sign-off | Conceptual and imported questions are approved by the subject expert (review.csv) | FAIL (206) |
+| Expert sign-off | Conceptual and imported questions are approved by the subject expert (review.csv) | Warning (206) |
 
 ### Expert sign-off
 

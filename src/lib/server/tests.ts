@@ -92,6 +92,15 @@ export function getCourseOffer(courseId: string, user?: SessionUser | null): Cou
   return o && canSeeCourse(o, user) ? o : undefined;
 }
 
+/** The course a student is working on: the one of their latest attempt, else the first course they can see. */
+export async function defaultCourseFor(user: SessionUser): Promise<string> {
+  const visible = listCourses(user);
+  const latest = (await repo().listAttempts(user.id))
+    .sort((a, b) => b.startedAt - a.startedAt)
+    .find((a) => visible.some((c) => c.id === a.courseId));
+  return latest?.courseId ?? (visible.find((c) => c.id === ELL_OFFER.id) ?? visible[0] ?? ELL_OFFER).id;
+}
+
 const TOPIC_OF = new Map<string, string>();
 for (const b of COURSE_BANKS) for (const [qid, tid] of b.topicOf) TOPIC_OF.set(qid, tid);
 /** A topic's title within its course (every course has its own "t1"). */

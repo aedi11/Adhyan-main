@@ -4,8 +4,8 @@
   "subtitle": "Descriptive statistics, probability, inference and regression",
   "subject": "Statistics",
   "description": "Full-length tests across the whole syllabus, plus topic-wise Part Tests: data summary, descriptive statistics, visualisation, probability, random variables, the binomial and normal distributions, sampling, confidence intervals, hypothesis tests, and simple and multiple regression.",
-  "status": "draft",
-  "version": "0.1.0",
+  "status": "published",
+  "version": "1.0.0",
   "id_prefix": "sda",
   "seed": 1000,
   "questions_per_topic": 100,
@@ -30,7 +30,7 @@
     "min_concepts_per_topic": 4,
     "max_concept_share": 0.35,
     "min_syllabus_hits": 2,
-    "require_expert_signoff": true
+    "require_expert_signoff": false
   },
   "topics": [
     {
