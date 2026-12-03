@@ -22,12 +22,12 @@ import type {
 import type { AuthoredQuestion } from "@/lib/domain/types";
 import { DEMO_COURSES, DEMO_QUESTIONS } from "./seed";
 import {
-  ELL1000_BY_ID,
   ELL1000_COURSE_SUBTITLE,
   ELL1000_COURSE_TITLE,
   ELL1000_QUESTIONS,
   ELL1000_TOPICS,
 } from "./ell1000";
+import { courseBank, findQuestion, type BankTopic } from "./courses";
 import { ELL100_TEST_COUNT, TEST_QUESTION_COUNT } from "./ell100-topics";
 import { generateVariant, hashSeed, toPublicVariant } from "@/lib/domain/transform";
 import { gradeAnswer, type SubmittedAnswer } from "@/lib/domain/grading";
@@ -98,7 +98,7 @@ function db() {
 /** Look up an authored question across all banks (ELL 1000, demo seed, uploads). */
 export function getQuestion(qid: string): AuthoredQuestion | undefined {
   return (
-    ELL1000_BY_ID.get(qid) ??
+    findQuestion(qid) ??
     DEMO_QUESTIONS[qid] ??
     db().uploaded.find((q) => q.id === qid)
   );
@@ -325,8 +325,11 @@ export interface SubmitOutcome {
 }
 
 export function answerKeyToText(v: QuestionVariant): string {
+  if (v.answerKey.manual) return "Marked by your tutor";
+  if (v.answerKey.accepted?.length) return v.answerKey.accepted.join(" / ");
   if (v.answerKey.value !== undefined) {
-    return [v.answerKey.value, v.answerKey.unit].filter((x) => x !== undefined && x !== "").join(" ");
+    const text = [v.answerKey.value, v.answerKey.unit].filter((x) => x !== undefined && x !== "").join(" ");
+    return v.answerKey.tolerance ? `${text} (±${v.answerKey.tolerance} accepted)` : text;
   }
   return (v.answerKey.optionIds ?? [])
     .map((id) => v.options?.find((o) => o.id === id)?.text ?? id)
@@ -606,15 +609,21 @@ export interface CourseTopicView {
 }
 
 function authoredCorrectText(q: AuthoredQuestion): string {
+  if (q.baseType === "written") return "Written answer, marked by the tutor";
+  if (q.acceptedAnswers?.length) return q.acceptedAnswers.join(" / ");
   if (q.options?.length) return q.options.filter((o) => o.correct).map((o) => o.text).join(", ");
-  if (q.answerValue !== undefined) return String(q.answerValue);
+  if (q.answerValue !== undefined) {
+    const text = [q.answerValue, q.answerUnit].filter((x) => x !== undefined && x !== "").join(" ");
+    return q.tolerance ? `${text} (±${q.tolerance})` : text;
+  }
   return "computed per variant";
 }
 
 /** Questions grouped by topic (ELL 1000) or by topic→levels (demo courses). */
 export function getCourseTopics(courseId: string): CourseTopicView[] {
-  if (courseId === ELL100_ID) {
-    return ELL1000_TOPICS.map((t) => ({
+  const bank = courseBank(courseId);
+  if (bank) {
+    return bank.topics.map((t) => ({
       id: t.id,
       title: t.title,
       blurb: t.blurb,
@@ -652,8 +661,9 @@ export interface TopicSummary {
 
 /** Lightweight topic list (no question bodies) for the teacher's course page. */
 export function getCourseTopicSummaries(courseId: string): TopicSummary[] {
-  if (courseId === ELL100_ID) {
-    return ELL1000_TOPICS.map((t) => ({
+  const bank = courseBank(courseId);
+  if (bank) {
+    return bank.topics.map((t) => ({
       id: t.id,
       title: t.title,
       blurb: t.blurb,
@@ -717,19 +727,18 @@ export function seededShuffle<T>(arr: T[], seed: number): T[] {
 }
 
 /** Human-readable spread of questions per topic, e.g. "4" or "4–5". */
-export function perTopicLabel(): string {
-  const n = ELL1000_TOPICS.length;
-  const base = Math.floor(TEST_QUESTION_COUNT / n);
-  const extra = TEST_QUESTION_COUNT - base * n;
+export function perTopicLabel(topicCount = ELL1000_TOPICS.length, total = TEST_QUESTION_COUNT): string {
+  const base = Math.floor(total / topicCount);
+  const extra = total - base * topicCount;
   return extra === 0 ? `${base}` : `${base}–${base + 1}`;
 }
 
-/** How many questions each topic contributes to a given test (sums to 100). */
-export function topicQuota(testIndex: number): number[] {
-  const n = ELL1000_TOPICS.length;
-  const base = Math.floor(TEST_QUESTION_COUNT / n);
-  const extra = TEST_QUESTION_COUNT - base * n;
-  return ELL1000_TOPICS.map((_, i) => {
+/** How many questions each topic contributes to a given test (sums to the test size). */
+export function topicQuota(testIndex: number, topicCount = ELL1000_TOPICS.length, total = TEST_QUESTION_COUNT): number[] {
+  const n = topicCount;
+  const base = Math.floor(total / n);
+  const extra = total - base * n;
+  return Array.from({ length: n }, (_, i) => {
     // Rotate which topics get the extra question so it evens out across tests.
     const slot = (i - testIndex) % n;
     const rotated = slot < 0 ? slot + n : slot;
@@ -742,14 +751,24 @@ export function topicQuota(testIndex: number): number[] {
  * its quota (never zero), seeded per attempt so two students get different
  * questions while the whole syllabus stays covered. Total = TEST_QUESTION_COUNT.
  */
-export function selectEll100Questions(attemptId: string, testIndex: number): string[] {
-  const quota = topicQuota(testIndex);
+export function selectFullTestQuestions(
+  topics: BankTopic[],
+  attemptId: string,
+  testIndex: number,
+  total = TEST_QUESTION_COUNT,
+): string[] {
+  const quota = topicQuota(testIndex, topics.length, total);
   const picks: string[] = [];
-  ELL1000_TOPICS.forEach((t, i) => {
+  topics.forEach((t, i) => {
     const shuffled = seededShuffle(t.questionIds, hashSeed(attemptId, t.id, testIndex));
     picks.push(...shuffled.slice(0, quota[i]));
   });
   return picks;
+}
+
+/** The Electrical Engineering course's Full Test draw (same seeds as before courses were generic). */
+export function selectEll100Questions(attemptId: string, testIndex: number): string[] {
+  return selectFullTestQuestions(ELL1000_TOPICS, attemptId, testIndex);
 }
 
 export function getTestResults(): Record<string, TestResult> {

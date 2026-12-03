@@ -1,0 +1,43 @@
+Practice paper with planted problems (used by test_pipeline.py)
+
+Unit 1: Resistive circuits
+
+1. A 10 Ω resistor carries 2 A. The voltage across it is:
+(A) 5 V (B) 20 V (C) 12 V (D) 8 V
+Answer: B
+Solution: V = IR = 10×2 = 20 V
+
+2. A 10 Ω resistor carries 3 A. The voltage across it is:
+(A) 30 V (B) 13 V (C) 7 V (D) 3.3 V
+Answer: A
+Solution: V = IR = 10×3 = 33 V
+
+3. A household supply of 2300 V feeds a 1 kW heater. The current drawn from the supply is:
+(A) 0.43 A (B) 4.3 A (C) 43 A (D) 2.3 A
+Answer: A
+
+4. A motor takes 1000 W from the supply and delivers 1100 W of mechanical output. The efficiency is:
+(A) 110% (B) 90% (C) 100% (D) 91%
+Answer: A
+
+5. Which element stores energy in a magnetic field?
+(A) Capacitor (B) Inductor (C) Resistor (D) Diode
+
+6. Determine the current through a 5 Ω resistor connected across a 10 V source (in A).
+Answer: 2 A
+Tolerance: ±0.1
+
+7. A 10 Ω resistor carries 2 A. The voltage across it is:
+(A) 5 V (B) 20 V (C) 12 V (D) 8 V
+Answer: B
+
+8. The derivative of x squared with respect to x, evaluated by differentiation from first principles, is:
+(A) x (B) 2x (C) x squared (D) 2
+Answer: B
+
+9. Find the power dissipated in a 4 Ω resistor carrying 3 A (in W).
+Answer: 36 W
+Tolerance: ±0.5
+Acceptable answer: 35.5 to 40.5
+
+10. Explain why an inductor opposes a change in current.

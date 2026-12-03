@@ -1,0 +1,815 @@
+{
+ "subject": "intro-electrical-engineering",
+ "title": "Introduction to Electrical Engineering",
+ "status": "published",
+ "version": "1.0.0",
+ "contentHash": "6e25215ab6f90850",
+ "verdict": "PASS",
+ "totals": {
+  "topics": 21,
+  "questions": 2166,
+  "versions": 10179,
+  "numerical": 1656,
+  "conceptual": 510,
+  "imported": 66,
+  "numeric_entry": 0,
+  "formats": {
+   "single": 2166
+  },
+  "numerical_versions": 9669,
+  "arithmetic_recomputed": 7781,
+  "arithmetic_not_machine_readable": 1888
+ },
+ "review": {
+  "approved": 0,
+  "rejected": 0,
+  "pending": 546
+ },
+ "checks": [
+  {
+   "check": "Reproducible build",
+   "what": "Generating twice from the same seed gives the identical bank",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Structure",
+   "what": "Every version has a question and a key: choice questions have distinct options (4 for generated questions, 2 to 6 for imported ones) with exactly one correct (two or more for select-all), typed numbers a value, short answers an accepted wording; generated questions have a worked solution",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Answer matches solution",
+   "what": "Where there is a worked solution, the marked answer appears in it, and the arithmetic written in it is re-computed independently",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Physically possible",
+   "what": "No question or correct answer breaks a physical law (efficiency above 100%, power factor above 1, negative capacitance, ...)",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Realistic values",
+   "what": "Values in the question and the correct answer are in a realistic range for what they describe (household supply 100 to 250 V, capacitors pF to mF, ...)",
+   "level": "warning",
+   "passed": false,
+   "failed": 95,
+   "examples": [
+    "ell-t1-q001: Unusual capacitance: 4 F in the question is outside the typical range 1 pF to 0.1 F (farad-sized capacitors are supercapacitors; circuit capacitors are pF to mF)",
+    "ell-t1-q017: Unusual capacitance: 2 F in the question is outside the typical range 1 pF to 0.1 F (farad-sized capacitors are supercapacitors; circuit capacitors are pF to mF)",
+    "ell-t1-q046: Unusual capacitance: 5 F in the question is outside the typical range 1 pF to 0.1 F (farad-sized capacitors are supercapacitors; circuit capacitors are pF to mF)",
+    "ell-t1-q074: Unusual capacitance: 10 F in the question is outside the typical range 1 pF to 0.1 F (farad-sized capacitors are supercapacitors; circuit capacitors are pF to mF)",
+    "ell-t4-q001: Unusual capacitance: 1 F in the question is outside the typical range 1 pF to 0.1 F (farad-sized capacitors are supercapacitors; circuit capacitors are pF to mF)",
+    "ell-t4-q009: Unusual capacitance: 6 F in the question is outside the typical range 1 pF to 0.1 F (farad-sized capacitors are supercapacitors; circuit capacitors are pF to mF)",
+    "ell-t4-q014: Unusual capacitance: 14 F in the question is outside the typical range 1 pF to 0.1 F (farad-sized capacitors are supercapacitors; circuit capacitors are pF to mF)",
+    "ell-t4-q015: Unusual capacitance: 18 F in the question is outside the typical range 1 pF to 0.1 F (farad-sized capacitors are supercapacitors; circuit capacitors are pF to mF)"
+   ]
+  },
+  {
+   "check": "Worked solutions",
+   "what": "Imported questions carry a worked solution (students see it after a wrong answer); written questions carry a model answer for the tutor",
+   "level": "warning",
+   "passed": false,
+   "failed": 66,
+   "examples": [
+    "66 imported questions have no worked solution or model answer"
+   ]
+  },
+  {
+   "check": "No duplicates",
+   "what": "No two questions in the subject are the same",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Figures present",
+   "what": "Every figure a question refers to exists",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Variants available",
+   "what": "Every generated numerical question has re-computed alternate versions",
+   "level": "warning",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Topic size",
+   "what": "Every topic has at least 100 questions",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Variety within a topic",
+   "what": "Every topic has at least 4 question types and none exceeds 35% of the topic",
+   "level": "warning",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Syllabus coverage",
+   "what": "Every syllabus item has at least 2 questions",
+   "level": "warning",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Fresh retakes",
+   "what": "Every topic holds at least twice the Part Test size (100), so a retake is a different paper",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "No rejected questions",
+   "what": "No question rejected by the subject expert is still in the bank",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": [
+    "0 rejected in review.csv"
+   ]
+  },
+  {
+   "check": "Expert sign-off",
+   "what": "Conceptual and imported questions are approved by the subject expert (review.csv)",
+   "level": "warning",
+   "passed": false,
+   "failed": 546,
+   "examples": [
+    "546 awaiting sign-off, 0 approved"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "t1",
+   "title": "Circuit Elements (R, L, C, Diode)",
+   "questions": 116,
+   "numerical": 68,
+   "conceptual": 48,
+   "imported": 16,
+   "question_types": 17,
+   "largest_type_share": 0.03,
+   "syllabus": [
+    {
+     "item": "Charge, current, voltage, power and energy",
+     "questions": 4
+    },
+    {
+     "item": "Resistors and Ohm's law",
+     "questions": 50
+    },
+    {
+     "item": "Capacitors",
+     "questions": 32
+    },
+    {
+     "item": "Inductors",
+     "questions": 27
+    },
+    {
+     "item": "Linear, bilateral, active and passive elements",
+     "questions": 10
+    },
+    {
+     "item": "The diode as an element",
+     "questions": 6
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "title": "DC Circuit Analysis (KCL, KVL, Mesh & Nodal)",
+   "questions": 117,
+   "numerical": 82,
+   "conceptual": 35,
+   "imported": 17,
+   "question_types": 11,
+   "largest_type_share": 0.09,
+   "syllabus": [
+    {
+     "item": "Voltage and current division",
+     "questions": 22
+    },
+    {
+     "item": "Source transformation",
+     "questions": 16
+    },
+    {
+     "item": "Kirchhoff's laws (KCL, KVL)",
+     "questions": 24
+    },
+    {
+     "item": "Mesh analysis",
+     "questions": 14
+    },
+    {
+     "item": "Nodal analysis",
+     "questions": 44
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "title": "Network Theorems",
+   "questions": 113,
+   "numerical": 88,
+   "conceptual": 25,
+   "imported": 13,
+   "question_types": 8,
+   "largest_type_share": 0.16,
+   "syllabus": [
+    {
+     "item": "Thevenin's theorem",
+     "questions": 98
+    },
+    {
+     "item": "Norton's theorem",
+     "questions": 37
+    },
+    {
+     "item": "Superposition theorem",
+     "questions": 7
+    },
+    {
+     "item": "Maximum power transfer",
+     "questions": 38
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "title": "First-Order Transients (RL, RC)",
+   "questions": 110,
+   "numerical": 89,
+   "conceptual": 21,
+   "imported": 10,
+   "question_types": 9,
+   "largest_type_share": 0.27,
+   "syllabus": [
+    {
+     "item": "Time constant of RC circuits",
+     "questions": 88
+    },
+    {
+     "item": "Time constant of RL circuits",
+     "questions": 34
+    },
+    {
+     "item": "Natural (source-free) response",
+     "questions": 13
+    },
+    {
+     "item": "Step response and settling",
+     "questions": 19
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "title": "Second-Order Transients (RLC)",
+   "questions": 100,
+   "numerical": 80,
+   "conceptual": 20,
+   "imported": 0,
+   "question_types": 6,
+   "largest_type_share": 0.29,
+   "syllabus": [
+    {
+     "item": "Natural frequency",
+     "questions": 34
+    },
+    {
+     "item": "Damping factor (series and parallel)",
+     "questions": 81
+    },
+    {
+     "item": "Overdamped, critically damped and underdamped response",
+     "questions": 27
+    },
+    {
+     "item": "Damped frequency",
+     "questions": 12
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "title": "Single-Phase AC Circuits",
+   "questions": 100,
+   "numerical": 79,
+   "conceptual": 21,
+   "imported": 0,
+   "question_types": 9,
+   "largest_type_share": 0.19,
+   "syllabus": [
+    {
+     "item": "RMS and peak values",
+     "questions": 32
+    },
+    {
+     "item": "Reactance of L and C",
+     "questions": 38
+    },
+    {
+     "item": "Impedance",
+     "questions": 20
+    },
+    {
+     "item": "Phasors and phase angle",
+     "questions": 4
+    },
+    {
+     "item": "AC power and power factor",
+     "questions": 32
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "title": "Resonance in AC Circuits",
+   "questions": 100,
+   "numerical": 78,
+   "conceptual": 22,
+   "imported": 0,
+   "question_types": 7,
+   "largest_type_share": 0.17,
+   "syllabus": [
+    {
+     "item": "Resonant frequency",
+     "questions": 55
+    },
+    {
+     "item": "Quality factor",
+     "questions": 19
+    },
+    {
+     "item": "Bandwidth and half-power frequencies",
+     "questions": 26
+    },
+    {
+     "item": "Series resonance",
+     "questions": 64
+    },
+    {
+     "item": "Parallel resonance",
+     "questions": 3
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "title": "Three-Phase AC Circuits",
+   "questions": 100,
+   "numerical": 78,
+   "conceptual": 22,
+   "imported": 0,
+   "question_types": 8,
+   "largest_type_share": 0.3,
+   "syllabus": [
+    {
+     "item": "Star connection: line and phase quantities",
+     "questions": 29
+    },
+    {
+     "item": "Delta connection: line and phase quantities",
+     "questions": 14
+    },
+    {
+     "item": "Three-phase power",
+     "questions": 54
+    },
+    {
+     "item": "Two-wattmeter method",
+     "questions": 18
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "title": "Diode Circuits (Rectifiers, Clippers, Clampers)",
+   "questions": 100,
+   "numerical": 78,
+   "conceptual": 22,
+   "imported": 0,
+   "question_types": 8,
+   "largest_type_share": 0.13,
+   "syllabus": [
+    {
+     "item": "Half-wave rectifier",
+     "questions": 28
+    },
+    {
+     "item": "Full-wave rectifier",
+     "questions": 39
+    },
+    {
+     "item": "Bridge rectifier",
+     "questions": 13
+    },
+    {
+     "item": "Peak inverse voltage",
+     "questions": 24
+    },
+    {
+     "item": "Clippers",
+     "questions": 2
+    },
+    {
+     "item": "Clampers",
+     "questions": 3
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "title": "Two-Port Networks",
+   "questions": 100,
+   "numerical": 78,
+   "conceptual": 22,
+   "imported": 0,
+   "question_types": 6,
+   "largest_type_share": 0.21,
+   "syllabus": [
+    {
+     "item": "Z (impedance) parameters",
+     "questions": 55
+    },
+    {
+     "item": "Y (admittance) parameters",
+     "questions": 32
+    },
+    {
+     "item": "Hybrid (h) parameters",
+     "questions": 10
+    },
+    {
+     "item": "ABCD (transmission) parameters",
+     "questions": 12
+    },
+    {
+     "item": "Reciprocity and symmetry",
+     "questions": 28
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "title": "Bipolar Junction Transistor (BJT)",
+   "questions": 100,
+   "numerical": 76,
+   "conceptual": 24,
+   "imported": 0,
+   "question_types": 8,
+   "largest_type_share": 0.13,
+   "syllabus": [
+    {
+     "item": "Current gains α and β",
+     "questions": 56
+    },
+    {
+     "item": "Terminal currents (I_E, I_C, I_B)",
+     "questions": 65
+    },
+    {
+     "item": "Configurations (CE, CB, CC)",
+     "questions": 18
+    },
+    {
+     "item": "Biasing and regions of operation",
+     "questions": 9
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "title": "Operational Amplifiers",
+   "questions": 100,
+   "numerical": 78,
+   "conceptual": 22,
+   "imported": 0,
+   "question_types": 8,
+   "largest_type_share": 0.12,
+   "syllabus": [
+    {
+     "item": "Ideal op-amp properties",
+     "questions": 7
+    },
+    {
+     "item": "Inverting amplifier",
+     "questions": 62
+    },
+    {
+     "item": "Non-inverting amplifier",
+     "questions": 37
+    },
+    {
+     "item": "Summing amplifier",
+     "questions": 13
+    },
+    {
+     "item": "Differential amplifier and CMRR",
+     "questions": 22
+    },
+    {
+     "item": "Integrator and differentiator",
+     "questions": 4
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "title": "Digital Circuits",
+   "questions": 100,
+   "numerical": 76,
+   "conceptual": 24,
+   "imported": 0,
+   "question_types": 9,
+   "largest_type_share": 0.16,
+   "syllabus": [
+    {
+     "item": "Number systems and conversions",
+     "questions": 50
+    },
+    {
+     "item": "Logic gates",
+     "questions": 29
+    },
+    {
+     "item": "Boolean algebra",
+     "questions": 13
+    },
+    {
+     "item": "Karnaugh maps",
+     "questions": 5
+    }
+   ]
+  },
+  {
+   "id": "t14",
+   "title": "Magnetic Circuits",
+   "questions": 100,
+   "numerical": 78,
+   "conceptual": 22,
+   "imported": 0,
+   "question_types": 6,
+   "largest_type_share": 0.2,
+   "syllabus": [
+    {
+     "item": "Magnetomotive force",
+     "questions": 32
+    },
+    {
+     "item": "Magnetic field strength",
+     "questions": 21
+    },
+    {
+     "item": "Flux and flux density",
+     "questions": 33
+    },
+    {
+     "item": "Reluctance",
+     "questions": 37
+    },
+    {
+     "item": "B-H curve and hysteresis",
+     "questions": 3
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "title": "Transformers",
+   "questions": 100,
+   "numerical": 77,
+   "conceptual": 23,
+   "imported": 0,
+   "question_types": 7,
+   "largest_type_share": 0.18,
+   "syllabus": [
+    {
+     "item": "Turns ratio (voltage and current)",
+     "questions": 97
+    },
+    {
+     "item": "EMF equation",
+     "questions": 16
+    },
+    {
+     "item": "Losses",
+     "questions": 18
+    },
+    {
+     "item": "Efficiency",
+     "questions": 14
+    },
+    {
+     "item": "Voltage regulation",
+     "questions": 12
+    },
+    {
+     "item": "Open-circuit and short-circuit tests",
+     "questions": 4
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "title": "Electromechanical Energy Conversion",
+   "questions": 100,
+   "numerical": 80,
+   "conceptual": 20,
+   "imported": 0,
+   "question_types": 5,
+   "largest_type_share": 0.22,
+   "syllabus": [
+    {
+     "item": "Field energy",
+     "questions": 25
+    },
+    {
+     "item": "Coenergy",
+     "questions": 3
+    },
+    {
+     "item": "Force and torque of alignment",
+     "questions": 65
+    },
+    {
+     "item": "Energy balance and mechanical power",
+     "questions": 24
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "title": "DC Machines",
+   "questions": 100,
+   "numerical": 77,
+   "conceptual": 23,
+   "imported": 0,
+   "question_types": 7,
+   "largest_type_share": 0.16,
+   "syllabus": [
+    {
+     "item": "EMF equation",
+     "questions": 76
+    },
+    {
+     "item": "Torque equation",
+     "questions": 14
+    },
+    {
+     "item": "Back EMF in motors",
+     "questions": 30
+    },
+    {
+     "item": "Shunt and series field",
+     "questions": 14
+    },
+    {
+     "item": "Speed control",
+     "questions": 3
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "title": "Three-Phase Induction Motor",
+   "questions": 100,
+   "numerical": 77,
+   "conceptual": 23,
+   "imported": 0,
+   "question_types": 7,
+   "largest_type_share": 0.18,
+   "syllabus": [
+    {
+     "item": "Synchronous speed and rotating field",
+     "questions": 16
+    },
+    {
+     "item": "Slip",
+     "questions": 77
+    },
+    {
+     "item": "Rotor frequency",
+     "questions": 8
+    },
+    {
+     "item": "Rotor copper loss and mechanical power",
+     "questions": 28
+    },
+    {
+     "item": "Torque and starting",
+     "questions": 8
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "title": "Single-Phase Induction Motor",
+   "questions": 100,
+   "numerical": 80,
+   "conceptual": 20,
+   "imported": 0,
+   "question_types": 5,
+   "largest_type_share": 0.26,
+   "syllabus": [
+    {
+     "item": "Double revolving field theory",
+     "questions": 52
+    },
+    {
+     "item": "Slip with respect to forward and backward fields",
+     "questions": 48
+    },
+    {
+     "item": "Starting methods (split-phase, capacitor)",
+     "questions": 36
+    },
+    {
+     "item": "Synchronous speed",
+     "questions": 8
+    }
+   ]
+  },
+  {
+   "id": "t20",
+   "title": "Synchronous Machines",
+   "questions": 100,
+   "numerical": 77,
+   "conceptual": 23,
+   "imported": 0,
+   "question_types": 6,
+   "largest_type_share": 0.26,
+   "syllabus": [
+    {
+     "item": "Synchronous speed, poles and frequency",
+     "questions": 42
+    },
+    {
+     "item": "Generated EMF of an alternator",
+     "questions": 58
+    },
+    {
+     "item": "Excitation and V-curves",
+     "questions": 9
+    },
+    {
+     "item": "Voltage regulation",
+     "questions": 16
+    }
+   ]
+  },
+  {
+   "id": "t21",
+   "title": "Star-Delta Transformation & Equivalent Resistance",
+   "questions": 110,
+   "numerical": 82,
+   "conceptual": 28,
+   "imported": 10,
+   "question_types": 10,
+   "largest_type_share": 0.1,
+   "syllabus": [
+    {
+     "item": "Delta to star conversion",
+     "questions": 68
+    },
+    {
+     "item": "Star to delta conversion",
+     "questions": 56
+    },
+    {
+     "item": "Equivalent resistance of networks",
+     "questions": 12
+    },
+    {
+     "item": "Wheatstone bridge",
+     "questions": 16
+    }
+   ]
+  }
+ ]
+}

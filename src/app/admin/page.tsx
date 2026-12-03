@@ -112,7 +112,7 @@ export default async function AdminPage() {
             {purchases.map((p) => (
               <tr key={`${p.userId}-${p.courseId}-${p.plan}-${p.topicId}`}>
                 <Td>{nameOf.get(p.userId) ?? p.userId.slice(0, 8)}</Td>
-                <Td>{PLAN_LABEL[p.plan]}{p.topicId ? ` · ${topicTitle(p.topicId)}` : ""}</Td>
+                <Td>{PLAN_LABEL[p.plan]}{p.topicId ? ` · ${topicTitle(p.courseId, p.topicId)}` : ""}</Td>
                 <Td right>₹{p.amountInr}</Td>
                 <Td muted>{p.reference}</Td>
                 <Td muted>{fmtDate(p.createdAt)}</Td>

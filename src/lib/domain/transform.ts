@@ -169,6 +169,28 @@ export function generateVariant(q: AuthoredQuestion, seed: number): QuestionVari
   const prompt = fillPlaceholders(basePrompt, vars);
   if (explanation) explanation = fillPlaceholders(explanation, vars);
 
+  // --- Authored formats that are answered as written ---
+  if (q.baseType === "written") {
+    // Marked by the tutor: no automatic key. The explanation is the model answer.
+    return { questionId: q.id, seed, renderedType: "written", prompt, media: q.media, answerKey: { manual: true }, explanation };
+  }
+  if (q.baseType === "true_false" && baseOptions?.length === 2) {
+    const truth = baseOptions.find((o) => o.correct)?.text.trim().toLowerCase() ?? "";
+    return {
+      questionId: q.id,
+      seed,
+      renderedType: "true_false",
+      prompt,
+      media: q.media,
+      options: [
+        { id: "true", text: "True" },
+        { id: "false", text: "False" },
+      ],
+      answerKey: { optionIds: [truth === "true" || truth === "t" ? "true" : "false"] },
+      explanation,
+    };
+  }
+
   // --- Path B: choose the rendered format ---
   const allowed = q.allowedTransforms.length ? q.allowedTransforms : [q.baseType];
   let renderedType = pickFormat(allowed, rand);
@@ -199,13 +221,22 @@ export function generateVariant(q: AuthoredQuestion, seed: number): QuestionVari
         explanation,
       };
     }
+    // A question authored with a typed numeric answer (no options): its own unit and tolerance.
+    const unit = !baseOptions?.length && q.answerUnit ? q.answerUnit : undefined;
+    const tolerance = !baseOptions?.length && q.tolerance !== undefined ? q.tolerance : undefined;
     return {
       questionId: q.id,
       seed,
       renderedType,
       prompt,
       media: q.media,
-      answerKey: { value: canonicalValue ?? correctText ?? "" },
+      ...(unit ? { unit } : {}),
+      answerKey: {
+        value: canonicalValue ?? correctText ?? "",
+        ...(unit ? { unit } : {}),
+        ...(tolerance !== undefined ? { tolerance } : {}),
+        ...(q.acceptedAnswers?.length ? { accepted: q.acceptedAnswers } : {}),
+      },
       explanation,
     };
   }

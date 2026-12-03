@@ -1,0 +1,22 @@
+Topic 2
+
+1. Which of the following are measures of spread? (Select all that apply)
+(A) Range (B) Mean (C) Standard deviation (D) Mode
+Answer: A, C
+
+2. True or false: the median is strongly affected by extreme values.
+Answer: False
+
+3. The middle value of an ordered data set is called the ________.
+Answer: median / the median
+
+4. Define variance.
+Answer: Variance is the average of the squared deviations from the mean; it measures how spread out the data are.
+
+5. Find the mean of 4, 8 and 12.
+Answer: 8
+Tolerance: ±0.01
+
+6. The arithmetic average of a data set is the:
+(A) mean (B) median (C) mode (D) range
+Answer: A

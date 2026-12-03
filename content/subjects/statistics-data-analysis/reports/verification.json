@@ -1,0 +1,470 @@
+{
+ "subject": "statistics-data-analysis",
+ "title": "Statistics & Data Analysis",
+ "status": "draft",
+ "version": "0.1.0",
+ "contentHash": "701dbd97375745f4",
+ "verdict": "FAIL",
+ "totals": {
+  "topics": 11,
+  "questions": 1110,
+  "versions": 5630,
+  "numerical": 905,
+  "conceptual": 205,
+  "imported": 10,
+  "numeric_entry": 1,
+  "formats": {
+   "numeric": 1,
+   "single": 1100,
+   "written": 9
+  },
+  "numerical_versions": 5425,
+  "arithmetic_recomputed": 4851,
+  "arithmetic_not_machine_readable": 574
+ },
+ "review": {
+  "approved": 0,
+  "rejected": 0,
+  "pending": 206
+ },
+ "checks": [
+  {
+   "check": "Reproducible build",
+   "what": "Generating twice from the same seed gives the identical bank",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Structure",
+   "what": "Every version has a question and a key: choice questions have distinct options (4 for generated questions, 2 to 6 for imported ones) with exactly one correct (two or more for select-all), typed numbers a value, short answers an accepted wording; generated questions have a worked solution",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Answer matches solution",
+   "what": "Where there is a worked solution, the marked answer appears in it, and the arithmetic written in it is re-computed independently",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Physically possible",
+   "what": "No question or correct answer breaks a physical law (efficiency above 100%, power factor above 1, negative capacitance, ...)",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Realistic values",
+   "what": "Values in the question and the correct answer are in a realistic range for what they describe (household supply 100 to 250 V, capacitors pF to mF, ...)",
+   "level": "warning",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Worked solutions",
+   "what": "Imported questions carry a worked solution (students see it after a wrong answer); written questions carry a model answer for the tutor",
+   "level": "warning",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "No duplicates",
+   "what": "No two questions in the subject are the same",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Figures present",
+   "what": "Every figure a question refers to exists",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Variants available",
+   "what": "Every generated numerical question has re-computed alternate versions",
+   "level": "warning",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Topic size",
+   "what": "Every topic has at least 100 questions",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Variety within a topic",
+   "what": "Every topic has at least 4 question types and none exceeds 35% of the topic",
+   "level": "warning",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Syllabus coverage",
+   "what": "Every syllabus item has at least 2 questions",
+   "level": "warning",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "Fresh retakes",
+   "what": "Every topic holds at least twice the Part Test size (100), so a retake is a different paper",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": []
+  },
+  {
+   "check": "No rejected questions",
+   "what": "No question rejected by the subject expert is still in the bank",
+   "level": "error",
+   "passed": true,
+   "failed": 0,
+   "examples": [
+    "0 rejected in review.csv"
+   ]
+  },
+  {
+   "check": "Expert sign-off",
+   "what": "Conceptual and imported questions are approved by the subject expert (review.csv)",
+   "level": "error",
+   "passed": false,
+   "failed": 206,
+   "examples": [
+    "206 awaiting sign-off, 0 approved"
+   ]
+  }
+ ],
+ "coverage": [
+  {
+   "id": "t1",
+   "title": "Data summary & Types of data",
+   "questions": 101,
+   "numerical": 81,
+   "conceptual": 20,
+   "imported": 1,
+   "question_types": 9,
+   "largest_type_share": 0.13,
+   "syllabus": [
+    {
+     "item": "Data summary",
+     "questions": 84
+    },
+    {
+     "item": "Types of data",
+     "questions": 16
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "title": "Descriptive statistics",
+   "questions": 104,
+   "numerical": 82,
+   "conceptual": 22,
+   "imported": 4,
+   "question_types": 12,
+   "largest_type_share": 0.09,
+   "syllabus": [
+    {
+     "item": "Mean",
+     "questions": 63
+    },
+    {
+     "item": "Median",
+     "questions": 13
+    },
+    {
+     "item": "Standard deviation",
+     "questions": 70
+    },
+    {
+     "item": "Covariance",
+     "questions": 21
+    },
+    {
+     "item": "Correlation",
+     "questions": 13
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "title": "Data Visualization",
+   "questions": 102,
+   "numerical": 82,
+   "conceptual": 20,
+   "imported": 2,
+   "question_types": 8,
+   "largest_type_share": 0.14,
+   "syllabus": [
+    {
+     "item": "Stem & leaf display",
+     "questions": 17
+    },
+    {
+     "item": "Box plot",
+     "questions": 82
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "title": "Probability",
+   "questions": 100,
+   "numerical": 82,
+   "conceptual": 18,
+   "imported": 0,
+   "question_types": 9,
+   "largest_type_share": 0.12,
+   "syllabus": [
+    {
+     "item": "Algebra of events",
+     "questions": 57
+    },
+    {
+     "item": "Conditional probability",
+     "questions": 26
+    },
+    {
+     "item": "Independence",
+     "questions": 24
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "title": "Random variables",
+   "questions": 100,
+   "numerical": 84,
+   "conceptual": 16,
+   "imported": 0,
+   "question_types": 8,
+   "largest_type_share": 0.12,
+   "syllabus": [
+    {
+     "item": "Probability mass function",
+     "questions": 51
+    },
+    {
+     "item": "Mean",
+     "questions": 40
+    },
+    {
+     "item": "Variance",
+     "questions": 55
+    },
+    {
+     "item": "Std dev",
+     "questions": 11
+    },
+    {
+     "item": "Covariance",
+     "questions": 16
+    },
+    {
+     "item": "Correlation",
+     "questions": 8
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "title": "Specific distributions",
+   "questions": 102,
+   "numerical": 84,
+   "conceptual": 18,
+   "imported": 2,
+   "question_types": 9,
+   "largest_type_share": 0.12,
+   "syllabus": [
+    {
+     "item": "Binomial",
+     "questions": 42
+    },
+    {
+     "item": "Normal",
+     "questions": 59
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "title": "Sampling from a population",
+   "questions": 101,
+   "numerical": 82,
+   "conceptual": 19,
+   "imported": 1,
+   "question_types": 9,
+   "largest_type_share": 0.13,
+   "syllabus": [
+    {
+     "item": "Central Limit Theorem",
+     "questions": 87
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "title": "Confidence interval",
+   "questions": 100,
+   "numerical": 84,
+   "conceptual": 16,
+   "imported": 0,
+   "question_types": 7,
+   "largest_type_share": 0.16,
+   "syllabus": [
+    {
+     "item": "Mean of a continuous population",
+     "questions": 65
+    },
+    {
+     "item": "Binomial proportion",
+     "questions": 31
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "title": "Hypothesis testing & inference",
+   "questions": 100,
+   "numerical": 82,
+   "conceptual": 18,
+   "imported": 0,
+   "question_types": 8,
+   "largest_type_share": 0.14,
+   "syllabus": [
+    {
+     "item": "Tests of significance",
+     "questions": 69
+    },
+    {
+     "item": "Types of error",
+     "questions": 17
+    },
+    {
+     "item": "Tests for means",
+     "questions": 74
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "title": "Simple linear regression",
+   "questions": 100,
+   "numerical": 82,
+   "conceptual": 18,
+   "imported": 0,
+   "question_types": 10,
+   "largest_type_share": 0.1,
+   "syllabus": [
+    {
+     "item": "One predictor model",
+     "questions": 67
+    },
+    {
+     "item": "Inference",
+     "questions": 20
+    },
+    {
+     "item": "T & F tests",
+     "questions": 19
+    },
+    {
+     "item": "R-squared (coefficient of determination)",
+     "questions": 14
+    },
+    {
+     "item": "Standard error of estimate",
+     "questions": 10
+    },
+    {
+     "item": "Prediction",
+     "questions": 16
+    },
+    {
+     "item": "Residual analysis",
+     "questions": 20
+    },
+    {
+     "item": "Regression diagnostics",
+     "questions": 6
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "title": "Multiple regression",
+   "questions": 100,
+   "numerical": 80,
+   "conceptual": 20,
+   "imported": 0,
+   "question_types": 10,
+   "largest_type_share": 0.1,
+   "syllabus": [
+    {
+     "item": "T & F tests",
+     "questions": 33
+    },
+    {
+     "item": "R-squared (coefficient of determination)",
+     "questions": 33
+    },
+    {
+     "item": "Standard error of estimate",
+     "questions": 9
+    },
+    {
+     "item": "Interpretation of coefficients",
+     "questions": 23
+    },
+    {
+     "item": "Prediction",
+     "questions": 21
+    },
+    {
+     "item": "Residual analysis",
+     "questions": 7
+    },
+    {
+     "item": "Regression diagnostics",
+     "questions": 2
+    },
+    {
+     "item": "Model repair",
+     "questions": 4
+    },
+    {
+     "item": "Multicollinearity",
+     "questions": 13
+    },
+    {
+     "item": "Model building",
+     "questions": 3
+    },
+    {
+     "item": "Transformations",
+     "questions": 3
+    }
+   ]
+  }
+ ]
+}

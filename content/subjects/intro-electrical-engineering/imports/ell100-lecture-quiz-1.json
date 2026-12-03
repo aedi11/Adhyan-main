@@ -1,0 +1,888 @@
+[
+ {
+  "id": "ell100-q1",
+  "topic": "t1",
+  "prompt": "Ampere second could be the unit of:",
+  "options": [
+   "Power",
+   "Conductance",
+   "Energy",
+   "Charge"
+  ],
+  "answer": 3,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q2",
+  "topic": "t1",
+  "prompt": "A utility company charges 8.2 cents/kWh. If a consumer operates a 60-W light bulb continuously for one day, how much is the consumer charged?",
+  "options": [
+   "5.2 cents",
+   "3.5 cents",
+   "20 cents",
+   "11.8 cents"
+  ],
+  "answer": 3,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q6",
+  "topic": "t1",
+  "prompt": "If moving 16 C of charge from point b to point a requires 0.8 J. Vab the voltage drop from point a to b would be:",
+  "options": [
+   "0.5 V",
+   "0.2 V",
+   "0.05 V",
+   "0.02 V"
+  ],
+  "answer": 2,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q7",
+  "topic": "t1",
+  "prompt": "The conventional direction of electric current flow is:",
+  "options": [
+   "same as direction of flow of electrons.",
+   "opposite to the direction of flow of electrons.",
+   "opposite to the direction of flow of positive charges.",
+   "independent of moving charge direction."
+  ],
+  "answer": 1,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q8",
+  "topic": "t1",
+  "prompt": "An automobile battery is charged with a constant current of 2A for five hours. The terminal voltage of the battery is v = 11+ 0.5t V for t > 0, where t is in hours. The energy delivered to the battery in watt-hour during the five hours is:",
+  "options": [
+   "100 wh",
+   "150.5 wh",
+   "400 wh",
+   "122.5 wh"
+  ],
+  "answer": 3,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q9",
+  "topic": "t1",
+  "prompt": "Determine the total charge transferred over the time interval of 0 ≤ t ≤ 10 s when i (t) = ½ t A.",
+  "options": [
+   "25 C",
+   "50 C",
+   "150 C",
+   "125 C"
+  ],
+  "answer": 0,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q10",
+  "topic": "t1",
+  "prompt": "Find the charge that has entered the terminal of an element from t = 0 s to t = 3 s when the current entering the element is as shown in Figure 1.",
+  "options": [
+   "5 C",
+   "50 C",
+   "150 C",
+   "125 C"
+  ],
+  "answer": 0,
+  "kind": "numerical",
+  "media": "/ell100/fig-1.png"
+ },
+ {
+  "id": "ell100-q11",
+  "topic": "t1",
+  "prompt": "How many joules does a 60 W light bulb consume in 1-hour?",
+  "options": [
+   "125 kJ",
+   "216 kJ",
+   "50 kJ",
+   "1250 kJ"
+  ],
+  "answer": 1,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q3",
+  "topic": "t1",
+  "prompt": "If a constant current is passing through an inductor, the voltage across the inductor would be :",
+  "options": [
+   "depends on current magnitude",
+   "depends on rest of the circuit variable",
+   "zero",
+   "depends on inductance value"
+  ],
+  "answer": 2,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q4",
+  "topic": "t1",
+  "prompt": "The energy stored by inductor is proportional to:",
+  "options": [
+   "current through it",
+   "square of the current through it",
+   "voltage across it",
+   "square of voltage across it"
+  ],
+  "answer": 1,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q5",
+  "topic": "t1",
+  "prompt": "The average power consumed by a capacitor in one cycle of periodic AC signal is:",
+  "options": [
+   "zero",
+   "depends on current amplitude",
+   "depends on voltage amplitude",
+   "depends on capacitance"
+  ],
+  "answer": 0,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q12",
+  "topic": "t1",
+  "prompt": "Find the equivalent inductance of the circuit of Figure 2.",
+  "options": [
+   "15 mH",
+   "50 mH",
+   "9 mH",
+   "14 mH"
+  ],
+  "answer": 3,
+  "kind": "numerical",
+  "media": "/ell100/fig-2.png"
+ },
+ {
+  "id": "ell100-q13",
+  "topic": "t1",
+  "prompt": "Determine the voltage across an inductor v(t) when the inductance is L = 250 mH, and the current is i(t)= 120 sin (500t – 30o) mA.",
+  "options": [
+   "20 cos (500t – 30o) V",
+   "20 sin (500t – 30o) V",
+   "15 cos (500t + 60o) V",
+   "15 sin (500t + 60o) V"
+  ],
+  "answer": 3,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q14",
+  "topic": "t1",
+  "prompt": "Find the equivalent capacitance for the circuit in Figure 3.",
+  "options": [
+   "4 mF",
+   "3 mF",
+   "8 mF",
+   "7 mF"
+  ],
+  "answer": 0,
+  "kind": "numerical",
+  "media": "/ell100/fig-3.png"
+ },
+ {
+  "id": "ell100-q15",
+  "topic": "t1",
+  "prompt": "The voltage across a 40 µF capacitor is 25 V at t0 = 0. If the current through the capacitor as a function of time is given by i(t) = 6e-6t mA for t > 0, find v(t) for t > 0.",
+  "options": [
+   "25(1 - e-6t) V",
+   "50 (1 - e-6t) V",
+   "50 - 25e-6t V",
+   "25 + e-6t V"
+  ],
+  "answer": 2,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q19",
+  "topic": "t1",
+  "prompt": "In forward biased condition, Diode becomes ON once applied voltage level crosses:",
+  "options": [
+   "knee voltage",
+   "breakdown voltage",
+   "twice the knee voltage",
+   "twice the breakdown voltage"
+  ],
+  "answer": 0,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q16",
+  "topic": "t2",
+  "prompt": "A network has 12 branches and 8 independent loops. How many nodes are there in the network?",
+  "options": [
+   "19",
+   "5",
+   "17",
+   "4"
+  ],
+  "answer": 1,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q25",
+  "topic": "t2",
+  "prompt": "KCL is based on the fact that:",
+  "options": [
+   "There is a possibility for a node to store energy.",
+   "There cannot be an accumulation of charge at a node.",
+   "Charge accumulation is possible at node",
+   "Charge accumulation may or may not be possible."
+  ],
+  "answer": 1,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q26",
+  "topic": "t2",
+  "prompt": "Kirchhoff’s laws are valid for?",
+  "options": [
+   "linear circuits only.",
+   "passive time invariant circuits",
+   "nonlinear circuits only.",
+   "both linear and non-linear circuits."
+  ],
+  "answer": 3,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q27",
+  "topic": "t2",
+  "prompt": "Relation between currents in Figure 8, According to KCL is:",
+  "options": [
+   "i1=i2=i3=i4=i5",
+   "i1+i4+i3=i5+i2",
+   "i1-i5=i2-i3-i4",
+   "i1+i5=i2+i3+i4"
+  ],
+  "answer": 3,
+  "kind": "conceptual",
+  "media": "/ell100/fig-8.png"
+ },
+ {
+  "id": "ell100-q28",
+  "topic": "t2",
+  "prompt": "All _____________ are loops but all _______________ are not meshes.",
+  "options": [
+   "Loops, Meshes",
+   "Meshes, loops",
+   "Branches, loops",
+   "Nodes, Branches"
+  ],
+  "answer": 1,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q36",
+  "topic": "t2",
+  "prompt": "Kirchhoff’s current law at a junction is based on:",
+  "options": [
+   "conservation of energy",
+   "conservation of momentum",
+   "conservation of charge",
+   "conservation of flux"
+  ],
+  "answer": 2,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q37",
+  "topic": "t2",
+  "prompt": "If there are 10 nodes in a circuit, how many equations do we get in nodal analysis?",
+  "options": [
+   "10",
+   "9",
+   "8",
+   "7"
+  ],
+  "answer": 1,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q38",
+  "topic": "t2",
+  "prompt": "Kirchhoff’s voltage law in a closed path is based on:",
+  "options": [
+   "conservation of energy",
+   "conservation of momentum",
+   "conservation of charge",
+   "conservation of flux"
+  ],
+  "answer": 0,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q18",
+  "topic": "t2",
+  "prompt": "Find Vx for the circuit shown in Figure 5.",
+  "options": [
+   "5.8 V",
+   "7 V",
+   "9.8 V",
+   "4.16 V"
+  ],
+  "answer": 3,
+  "kind": "numerical",
+  "media": "/ell100/fig-5.png"
+ },
+ {
+  "id": "ell100-q29",
+  "topic": "t2",
+  "prompt": "The current Io in Figure 9 is:",
+  "options": [
+   "-4 A",
+   "-2A",
+   "4 A",
+   "8 A"
+  ],
+  "answer": 0,
+  "kind": "numerical",
+  "media": "/ell100/fig-9.png"
+ },
+ {
+  "id": "ell100-q30",
+  "topic": "t2",
+  "prompt": "Find the value of the node voltage v in Figure 10.",
+  "options": [
+   "-12V",
+   "12V",
+   "20 V",
+   "-20V"
+  ],
+  "answer": 0,
+  "kind": "numerical",
+  "media": "/ell100/fig-10.png"
+ },
+ {
+  "id": "ell100-q31",
+  "topic": "t2",
+  "prompt": "Calculate VA-VB for the circuit shown in Figure 11.",
+  "options": [
+   "-8 V",
+   "6V",
+   "10 V",
+   "3V Fig. 11"
+  ],
+  "answer": 2,
+  "kind": "numerical",
+  "media": "/ell100/fig-11.png"
+ },
+ {
+  "id": "ell100-q35",
+  "topic": "t2",
+  "prompt": "Find the value of the node voltage v in Figure 16.",
+  "options": [
+   "8 V",
+   "22 V",
+   "-22 V",
+   "-8 V"
+  ],
+  "answer": 0,
+  "kind": "numerical",
+  "media": "/ell100/fig-16.png"
+ },
+ {
+  "id": "ell100-q39",
+  "topic": "t2",
+  "prompt": "In the circuit of Figure 17, the voltage v2 is",
+  "options": [
+   "−8 V",
+   "−1.6 V",
+   "1.6 V",
+   "8 V"
+  ],
+  "answer": 2,
+  "kind": "conceptual",
+  "media": "/ell100/fig-17.png"
+ },
+ {
+  "id": "ell100-q40",
+  "topic": "t2",
+  "prompt": "In nodal analysis supernode in a circuit is formed when:",
+  "options": [
+   "a current source appears between ground and non-reference node",
+   "a current source appears between two non-reference node",
+   "a voltage source appears between ground and non-reference node",
+   "a voltage source appears between two non-reference node"
+  ],
+  "answer": 3,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q41",
+  "topic": "t2",
+  "prompt": "Which of the following statement is wrong? In node-voltage technique of solving networks, choice of reference node does not",
+  "options": [
+   "affect the operation of the circuit",
+   "change the voltage across any element",
+   "alter the potential difference between any pair of nodes",
+   "affect the voltages of various nodes."
+  ],
+  "answer": 3,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q42",
+  "topic": "t2",
+  "prompt": "Nodal analysis can be applied for________",
+  "options": [
+   "Planar networks",
+   "Non-planar networks",
+   "Both planar and non-planar networks",
+   "Neither planar nor non-planar networks"
+  ],
+  "answer": 2,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q17",
+  "topic": "t21",
+  "prompt": "Determine io for the circuit shown in Figure 4.",
+  "options": [
+   "5 A",
+   "1 A",
+   "2 A",
+   "4 A"
+  ],
+  "answer": 2,
+  "kind": "numerical",
+  "media": "/ell100/fig-4.png"
+ },
+ {
+  "id": "ell100-q20",
+  "topic": "t21",
+  "prompt": "A voltage source of 20 V in series with a resistance of 4 Ω can be converted into a current source and a parallel resistance with values:",
+  "options": [
+   "20 A and 4 Ω",
+   "10 A and 8 Ω",
+   "5 A and 4 Ω",
+   "5 A and 8 Ω"
+  ],
+  "answer": 2,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q21",
+  "topic": "t21",
+  "prompt": "The star network is made of equal resistances of value R, then magnitude of each resistance of its equivalent delta circuit is:",
+  "options": [
+   "R/3",
+   "3R",
+   "R/2",
+   "2R"
+  ],
+  "answer": 1,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q22",
+  "topic": "t21",
+  "prompt": "Ra is resistance at A, Rb is resistance at B, Rc is resistance at C in star connection. After transforming to delta, what is resistance between B and C?",
+  "options": [
+   "Rc+Rb+(Rc*Rb/Ra)",
+   "Rc+Rb+(Ra*Rb/Rc)",
+   "Ra+Rb+(Ra*Rc/Rb)",
+   "Rc+Rb+(Rc*Ra/Rb)"
+  ],
+  "answer": 0,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q23",
+  "topic": "t21",
+  "prompt": "In given Figure 6, Ra, Rb and Rc are 20, 10 and 10 ohms, the values of R1, R2 and R3 are?",
+  "options": [
+   "2.5 ohms,5 ohms and 5 ohms",
+   "5 ohms,2.5 ohms and 2.5 ohms",
+   "5 ohms ,2.5 ohms and 5 ohms",
+   "2.5 ohms ,2.5 ohms and 5 ohms"
+  ],
+  "answer": 0,
+  "kind": "conceptual",
+  "media": "/ell100/fig-6.png"
+ },
+ {
+  "id": "ell100-q24",
+  "topic": "t21",
+  "prompt": "The resistance between A and B with C open is 12 ohms (Refer Figure 7). Resistance between B and C with A open is 22 ohms. The resistance between C and A with B open is 18 ohms. The values of RA, RB and RC are?",
+  "options": [
+   "8 ohms,14 ohms and 4 ohms",
+   "10 ohms,2 ohms and 8 ohms",
+   "4 ohms ,8 ohms and 14 ohms",
+   "6 ohms ,6 ohms and 8 ohms"
+  ],
+  "answer": 2,
+  "kind": "conceptual",
+  "media": "/ell100/fig-7.png"
+ },
+ {
+  "id": "ell100-q32",
+  "topic": "t21",
+  "prompt": "In the circuit of Figure 12 , power delivered by 24 V source is:",
+  "options": [
+   "144 W",
+   "120 W",
+   "220 W",
+   "288 W"
+  ],
+  "answer": 3,
+  "kind": "numerical",
+  "media": "/ell100/fig-12.png"
+ },
+ {
+  "id": "ell100-q33",
+  "topic": "t21",
+  "prompt": "All resistances are of 2 ohms (Refer Figure 13). What happens to light intensity when switch is closed?",
+  "options": [
+   "Increases",
+   "Remains same",
+   "Decreases",
+   "Blow out"
+  ],
+  "answer": 1,
+  "kind": "conceptual",
+  "media": "/ell100/fig-13.png"
+ },
+ {
+  "id": "ell100-q34",
+  "topic": "t21",
+  "prompt": "The value of current I in Figure 14 is:",
+  "options": [
+   "1.7 A",
+   "1.4 A",
+   "2 A",
+   "3 A"
+  ],
+  "answer": 0,
+  "kind": "numerical",
+  "media": "/ell100/fig-14.png"
+ },
+ {
+  "id": "ell100-q56",
+  "topic": "t21",
+  "prompt": "For the circuit shown in the Figure 25 the current I is :",
+  "options": [
+   "3 A",
+   "0.75 A",
+   "1 A",
+   "0.866 A"
+  ],
+  "answer": 2,
+  "kind": "numerical",
+  "media": "/ell100/fig-25.png"
+ },
+ {
+  "id": "ell100-q43",
+  "topic": "t3",
+  "prompt": "The power delivered by 6V source in Figure 18 is:",
+  "options": [
+   "6 mW",
+   "36 mW",
+   "4 mW",
+   "72 mW"
+  ],
+  "answer": 1,
+  "kind": "numerical",
+  "media": "/ell100/fig-18.png"
+ },
+ {
+  "id": "ell100-q44",
+  "topic": "t3",
+  "prompt": "Determine the power supplied by 3 V voltage source in the circuit of Figure 19.",
+  "options": [
+   "6 mW",
+   "-6 mW",
+   "20 mW",
+   "12 mW"
+  ],
+  "answer": 1,
+  "kind": "numerical",
+  "media": "/ell100/fig-19.png"
+ },
+ {
+  "id": "ell100-q45",
+  "topic": "t3",
+  "prompt": "The Thevenin resistance is found by:",
+  "options": [
+   "Opening all current sources",
+   "Shorting all voltage sources",
+   "Opening all voltage sources and shorting all current sources",
+   "Shorting all voltage sources and opening all current sources"
+  ],
+  "answer": 3,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q46",
+  "topic": "t3",
+  "prompt": "The Thevenin theorem is true for:",
+  "options": [
+   "Linear networks",
+   "Nonlinear networks",
+   "Both (a) and (b)",
+   "None of the above"
+  ],
+  "answer": 0,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q47",
+  "topic": "t3",
+  "prompt": "Application of Norton's theorem to a circuit yield",
+  "options": [
+   "Equivalent current source and impedance in series",
+   "Equivalent current source and impedance in parallel",
+   "Equivalent impedance",
+   "Equivalent current source"
+  ],
+  "answer": 1,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q48",
+  "topic": "t3",
+  "prompt": "The Norton resistance RN is exactly __________ as that of the Thevenin resistance RTh.",
+  "options": [
+   "Same",
+   "twice",
+   "half",
+   "three times"
+  ],
+  "answer": 0,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q49",
+  "topic": "t3",
+  "prompt": "Thevenin’s resistance across terminal ab for the circuit shown in Figure 22 is:",
+  "options": [
+   "12 Ω",
+   "4 Ω",
+   "5 Ω",
+   "6 Ω"
+  ],
+  "answer": 2,
+  "kind": "numerical",
+  "media": "/ell100/fig-22.png"
+ },
+ {
+  "id": "ell100-q50",
+  "topic": "t3",
+  "prompt": "Thevenin’s voltage across terminal ab for the circuit shown in Figure 22 is:",
+  "options": [
+   "6 V",
+   "2 V",
+   "5 V",
+   "8 V"
+  ],
+  "answer": 1,
+  "kind": "numerical",
+  "media": "/ell100/fig-22.png"
+ },
+ {
+  "id": "ell100-q51",
+  "topic": "t3",
+  "prompt": "Find the Thevenin equivalent voltage for the circuit shown in Figure 23.",
+  "options": [
+   "5 V",
+   "50 V",
+   "0.5 V",
+   "40 V"
+  ],
+  "answer": 0,
+  "kind": "numerical",
+  "media": "/ell100/fig-23.png"
+ },
+ {
+  "id": "ell100-q52",
+  "topic": "t3",
+  "prompt": "Find the Norton current for the circuit shown in Figure 24.",
+  "options": [
+   "0.167 A",
+   "16.7 A",
+   "1.67 A",
+   "– 1.67 A"
+  ],
+  "answer": 2,
+  "kind": "numerical",
+  "media": "/ell100/fig-24.png"
+ },
+ {
+  "id": "ell100-q53",
+  "topic": "t3",
+  "prompt": "The superposition theorem is applicable to:",
+  "options": [
+   "Voltage only",
+   "Current only",
+   "Both current and voltage",
+   "Current, voltage and power"
+  ],
+  "answer": 2,
+  "kind": "conceptual"
+ },
+ {
+  "id": "ell100-q54",
+  "topic": "t3",
+  "prompt": "A load is connected to a network. At the terminals to which the load is connected, RTh = 10 Ω and VTh = 40 V. The maximum possible power supplied to the load is:",
+  "options": [
+   "160 W",
+   "120 W",
+   "40 W",
+   "20 W"
+  ],
+  "answer": 2,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q55",
+  "topic": "t3",
+  "prompt": "Efficiency of power transfer when maximum transfer of power occur is:",
+  "options": [
+   "100%",
+   "80%",
+   "50%",
+   "85%"
+  ],
+  "answer": 2,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q57",
+  "topic": "t4",
+  "prompt": "An RC circuit has R = 2 Ω and C = 4 F. The time constant is:",
+  "options": [
+   "0.5 s",
+   "2 s",
+   "4 s",
+   "8 s"
+  ],
+  "answer": 3,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q58",
+  "topic": "t4",
+  "prompt": "The time constant for an RL circuit with R = 2 Ω and L = 4 H is:",
+  "options": [
+   "0.5 s",
+   "2 s",
+   "4 s",
+   "8 s"
+  ],
+  "answer": 1,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q59",
+  "topic": "t4",
+  "prompt": "A capacitor in an RC circuit with R = 2 Ω and C = 4 F is being charged. The time required for the capacitor voltage to reach 63.2 percent of its steady state value is:",
+  "options": [
+   "0.5 s",
+   "2 s",
+   "4 s",
+   "8 s"
+  ],
+  "answer": 3,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q60",
+  "topic": "t4",
+  "prompt": "An RL circuit has R = 2 Ω and L = 4 H. The time needed for the inductor current to reach 40 percent of its steady-state value is:",
+  "options": [
+   "0.5 s",
+   "1 s",
+   "2 s",
+   "8 s"
+  ],
+  "answer": 1,
+  "kind": "numerical"
+ },
+ {
+  "id": "ell100-q61",
+  "topic": "t4",
+  "prompt": "Determine the time constant for the circuit in Figure 26.",
+  "options": [
+   "1.5 µs",
+   "3 µs",
+   "2 µs",
+   "4 µs"
+  ],
+  "answer": 0,
+  "kind": "numerical",
+  "media": "/ell100/fig-26.png"
+ },
+ {
+  "id": "ell100-q62",
+  "topic": "t4",
+  "prompt": "The variable resistor R in Figure 27 is adjusted until it absorbs the maximum power from the circuit the value of R for maximum power ……….. Ω",
+  "options": [
+   "50 kΩ",
+   "25 kΩ",
+   "10 kΩ",
+   "15 kΩ"
+  ],
+  "answer": 1,
+  "kind": "numerical",
+  "media": "/ell100/fig-27.png"
+ },
+ {
+  "id": "ell100-q63",
+  "topic": "t4",
+  "prompt": "In the circuit of Figure 28, the capacitor voltage just before t = 0 is:",
+  "options": [
+   "10 V",
+   "6 V",
+   "7 V",
+   "4 V"
+  ],
+  "answer": 3,
+  "kind": "numerical",
+  "media": "/ell100/fig-28.png"
+ },
+ {
+  "id": "ell100-q64",
+  "topic": "t4",
+  "prompt": "Consider the circuit given in Figure 29, Find steady state of i(t) if v(t) = 20 V.",
+  "options": [
+   "2 A",
+   "3.33 V",
+   "5 A",
+   "6.66 V"
+  ],
+  "answer": 2,
+  "kind": "numerical",
+  "media": "/ell100/fig-29.png"
+ },
+ {
+  "id": "ell100-q65",
+  "topic": "t4",
+  "prompt": "Find the time constant of the circuit shown in Figure 30.",
+  "options": [
+   "250 µs",
+   "25 µs",
+   "100 µs",
+   "150 µs"
+  ],
+  "answer": 0,
+  "kind": "numerical",
+  "media": "/ell100/fig-30.png"
+ },
+ {
+  "id": "ell100-q66",
+  "topic": "t4",
+  "prompt": "An RC circuit is an example of :",
+  "options": [
+   "First order circuit",
+   "Zero order circuit",
+   "Second order circuit",
+   "Third order circuit"
+  ],
+  "answer": 0,
+  "kind": "conceptual"
+ }
+]

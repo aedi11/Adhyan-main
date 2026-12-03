@@ -1,0 +1,36 @@
+{
+  "id": "",
+  "title": "",
+  "subtitle": "",
+  "subject": "",
+  "description": "",
+  "status": "draft",
+  "version": "0.1.0",
+  "id_prefix": "",
+  "seed": 1000,
+  "questions_per_topic": 100,
+  "instances_per_question": 5,
+  "tests": {
+    "full_tests": 10,
+    "questions_per_full_test": 100,
+    "full_test_minutes": 120,
+    "part_test_questions": 50,
+    "trial_tests": 2,
+    "trial_questions": 10
+  },
+  "prices": {
+    "full": 1500,
+    "part_topic": 99,
+    "part_pass": 1900,
+    "bundle": 2999,
+    "pass_credit_days": 30
+  },
+  "verification": {
+    "min_questions_per_topic": 100,
+    "min_concepts_per_topic": 4,
+    "max_concept_share": 0.35,
+    "min_syllabus_hits": 2,
+    "require_expert_signoff": true
+  },
+  "topics": []
+}

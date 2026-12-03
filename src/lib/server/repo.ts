@@ -23,10 +23,14 @@ export interface UserProfile {
 export interface QuestionOutcome {
   questionId: string;
   topicId: string;
-  status: "correct" | "incorrect" | "skipped";
+  /** "pending": a written answer waiting for the tutor. */
+  status: "correct" | "incorrect" | "skipped" | "pending";
   timeSec: number;
   yourAnswer: string;
   correctAnswer: string;
+  feedback?: string; // the tutor's comment on a written answer
+  markedBy?: string;
+  markedAt?: number;
 }
 
 export type TestKind = "full" | "part";
@@ -88,6 +92,8 @@ export interface Repo {
   listAttempts(userId: string, courseId?: string): Promise<TestAttempt[]>;
   /** Submitted non-trial attempts of one test across ALL users (for percentile). */
   peerScores(courseId: string, kind: TestKind, testIndex: number): Promise<{ userId: string; correct: number }[]>;
+  /** Submitted attempts with written answers waiting for the tutor, oldest first. */
+  listPendingReviews(): Promise<TestAttempt[]>;
 
   /** Everything a user has bought for a course. */
   listUserPurchases(userId: string, courseId: string): Promise<Purchase[]>;
@@ -171,6 +177,11 @@ const localRepo: Repo = {
           a.status === "submitted",
       )
       .map((a) => ({ userId: a.userId, correct: a.correct ?? 0 }));
+  },
+  async listPendingReviews() {
+    return Object.values(load().attempts)
+      .filter((a) => a.status === "submitted" && (a.outcomes ?? []).some((o) => o.status === "pending"))
+      .sort((x, y) => (x.submittedAt ?? 0) - (y.submittedAt ?? 0));
   },
   async listUserPurchases(userId, courseId) {
     return load()
@@ -375,6 +386,19 @@ const supabaseRepo: Repo = {
       userId: r.user_id,
       correct: r.correct ?? 0,
     }));
+  },
+  async listPendingReviews() {
+    // outcomes is jsonb: find attempts whose outcomes contain a pending item. The value must be
+    // JSON text: given a JS array, postgrest-js writes a Postgres array literal (cs.{...}) instead.
+    const rows = check(
+      await sb()
+        .from("test_attempts")
+        .select("*")
+        .eq("status", "submitted")
+        .contains("outcomes", JSON.stringify([{ status: "pending" }]))
+        .order("submitted_at", { ascending: true }),
+    );
+    return (rows as AttemptRow[]).map(fromRow);
   },
   async listUserPurchases(userId, courseId) {
     const rows = check(

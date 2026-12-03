@@ -70,7 +70,8 @@ export function StartTestButton({
       ? `${questionCount} questions${trial ? " (free trial paper)" : ""}, all from this one topic.`
       : `${questionCount} questions${trial ? " (free trial paper)" : ""}, drawn from ${trial ? `${questionCount} different topics` : `all ${topicCount} topics`} in syllabus order.`,
     `${fmtDuration(durationSec)} on a server-side timer. The test submits automatically when time runs out.`,
-    "Question formats: single choice, true / false and numeric short answer. For numeric answers, type the number only (decimals to 3 places); the unit is shown next to the box.",
+    "Question formats: single choice, select all that apply, true / false, typed numbers and short answers, and in some courses written answers. For numbers, type the number only (decimals to 3 places); the unit is shown next to the box.",
+    "Written answers are marked by your tutor after you submit; your score updates when they are marked.",
     "Each correct answer earns 1 mark. There is no negative marking, and unanswered questions score zero.",
     "Use the question palette to jump between questions and mark them for review. Your answers are saved as you go.",
     "Your paper is unique to this attempt, and a retake gives you a fresh paper.",

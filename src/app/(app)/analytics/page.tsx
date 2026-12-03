@@ -6,19 +6,41 @@ import { PageHeader } from "@/components/page-header";
 import { TrendChart } from "@/components/charts";
 import { Meter, PROFICIENCY_BAR, ProficiencyBadge } from "@/components/tests/bits";
 import { requireUser } from "@/lib/server/auth";
-import { ELL_OFFER, getPerformance, type TopicStat } from "@/lib/server/tests";
-import { ELL1000_TOPICS } from "@/lib/data/ell1000";
+import { ELL_OFFER, getPerformance, listCourses, type TopicStat } from "@/lib/server/tests";
+import { courseBank } from "@/lib/data/courses";
 
 export const metadata = { title: "Analytics · Adhyan" };
 
-export default async function AnalyticsPage() {
+export default async function AnalyticsPage({ searchParams }: { searchParams: Promise<{ course?: string }> }) {
   const user = await requireUser();
-  const p = await getPerformance(user, ELL_OFFER.id);
+  const sp = await searchParams;
+  const visible = listCourses(user);
+  const offer = visible.find((c) => c.id === sp.course) ?? ELL_OFFER;
+  const p = await getPerformance(user, offer.id);
+  const switcher =
+    visible.length > 1 ? (
+      <div className="flex flex-wrap gap-2">
+        {visible.map((c) => (
+          <Link
+            key={c.id}
+            href={`/analytics?course=${c.id}`}
+            className={
+              c.id === offer.id
+                ? "rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground"
+                : "rounded-full border px-3 py-1 text-xs text-muted-foreground hover:border-primary/40"
+            }
+          >
+            {c.title}
+          </Link>
+        ))}
+      </div>
+    ) : null;
 
   if (!p.attemptsTaken) {
     return (
       <div className="space-y-8">
-        <PageHeader eyebrow="Analytics" title="Performance analytics" />
+        <PageHeader eyebrow="Analytics" title="Performance analytics" description={offer.title} />
+        {switcher}
         <Card className="flex flex-col items-center px-6 py-16 text-center">
           <BarChart3 className="h-10 w-10 text-muted-foreground" />
           <h2 className="mt-4 text-lg font-semibold">No tests submitted yet</h2>
@@ -27,7 +49,7 @@ export default async function AnalyticsPage() {
             first test.
           </p>
           <Button asChild className="mt-6">
-            <Link href={`/learn/${ELL_OFFER.id}`}>Take a test</Link>
+            <Link href={`/learn/${offer.id}`}>Take a test</Link>
           </Button>
         </Card>
       </div>
@@ -36,7 +58,7 @@ export default async function AnalyticsPage() {
 
   // All syllabus topics, including ones not yet attempted.
   const byId = new Map(p.topics.map((t) => [t.topicId, t]));
-  const topics: TopicStat[] = ELL1000_TOPICS.map(
+  const topics: TopicStat[] = (courseBank(offer.id)?.topics ?? []).map(
     (t) =>
       byId.get(t.id) ?? {
         topicId: t.id,
@@ -55,7 +77,7 @@ export default async function AnalyticsPage() {
     ["Tests completed", `${p.completedTests}`, `of ${p.totalTests} tests`],
     ["Average score", `${p.avgScore}%`, `over ${p.attemptsTaken} attempt${p.attemptsTaken === 1 ? "" : "s"}`],
     ["Best score", `${p.bestScore}%`, "highest single attempt"],
-    ["Accuracy", `${p.accuracy ?? 0}%`, "correct ÷ attempted"],
+    ["Accuracy", `${p.accuracy ?? 0}%`, "correct ÷ answered and marked"],
     ["Attempt rate", `${p.attemptRate ?? 0}%`, "attempted ÷ total"],
     ["Speed", p.avgTimePerQuestionSec !== null ? `${p.avgTimePerQuestionSec}s` : "—", "avg. time per question"],
   ];
@@ -65,8 +87,9 @@ export default async function AnalyticsPage() {
       <PageHeader
         eyebrow="Analytics"
         title="Performance analytics"
-        description={`${ELL_OFFER.title} · computed from all your submitted tests`}
+        description={`${offer.title} · computed from all your submitted tests`}
       />
+      {switcher}
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         {kpis.map(([k, v, sub]) => (

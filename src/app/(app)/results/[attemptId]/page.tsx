@@ -15,6 +15,7 @@ const GRID_STYLE = {
   correct: "bg-success text-white",
   incorrect: "bg-danger text-white",
   skipped: "border bg-surface text-muted-foreground",
+  pending: "border border-dashed border-primary/60 bg-primary-soft text-primary",
 } as const;
 
 export default async function ResultPage({ params }: { params: Promise<{ attemptId: string }> }) {
@@ -22,7 +23,7 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
   const user = await requireUser();
   const r = await getTestReport(user, attemptId);
   if (!r) notFound();
-  const offer = getCourseOffer(r.courseId)!;
+  const offer = getCourseOffer(r.courseId, user)!;
   const access = await getAccess(user, r.courseId);
   const paid = r.kind === "part" ? access.partAll : access.full;
 
@@ -30,6 +31,7 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
     ["Correct", `${r.correct}`, "text-success"],
     ["Incorrect", `${r.incorrect}`, "text-danger"],
     ["Unanswered", `${r.skipped}`],
+    ...(r.pending ? ([["Awaiting tutor", `${r.pending}`, "text-primary"]] as [string, string, string][]) : []),
     ["Accuracy", `${r.accuracy}%`],
     ["Attempt rate", `${r.attemptRate}%`],
     ["Time taken", formatDuration(r.timeTakenSec)],
@@ -66,6 +68,12 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
             <Meter value={r.scorePercent} className={r.scorePercent >= 75 ? "bg-success" : r.scorePercent >= 50 ? "bg-accent" : "bg-danger"} />
           </div>
           <p className="mt-2 text-sm text-muted-foreground">{r.scorePercent}% marks</p>
+          {r.pending > 0 && (
+            <p className="mt-2 text-sm text-primary">
+              {r.pending} written answer{r.pending === 1 ? "" : "s"} await{r.pending === 1 ? "s" : ""} your tutor; your score
+              updates when {r.pending === 1 ? "it is" : "they are"} marked.
+            </p>
+          )}
           {r.percentile && (
             <p className="mt-3 text-sm">
               Rank <span className="font-semibold">{r.percentile.rank}</span> of {r.percentile.candidates}{" "}
@@ -107,6 +115,9 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
             <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-success" /> Correct ({r.correct})</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-danger" /> Incorrect ({r.incorrect})</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border" /> Unanswered ({r.skipped})</span>
+            {r.pending > 0 && (
+              <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm border border-dashed border-primary bg-primary-soft" /> Awaiting tutor ({r.pending})</span>
+            )}
           </div>
         </div>
         <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))] gap-2">
@@ -123,7 +134,7 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
               <a
                 key={g.number}
                 href={`#q-${g.number}`}
-                title={`Question ${g.number}: ${g.status === "incorrect" ? "incorrect" : "unanswered"}, see review`}
+                title={`Question ${g.number}: ${g.status === "incorrect" ? "incorrect" : g.status === "pending" ? "awaiting your tutor" : "unanswered"}, see review`}
                 className={cn(
                   "flex h-10 items-center justify-center rounded-md text-xs font-medium tabular-nums hover:opacity-80",
                   GRID_STYLE[g.status],
@@ -144,7 +155,8 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
         <div className="p-6 pb-4">
           <h2 className="font-semibold">Topic-wise performance</h2>
           <p className="mt-0.5 text-sm text-muted-foreground">
-            Accuracy = correct ÷ attempted. Strong ≥ 75%, Average 50–74%, Weak &lt; 50%.
+            Accuracy = correct ÷ answered and marked (written answers count once your tutor marks them). Strong ≥ 75%,
+            Average 50–74%, Weak &lt; 50%.
           </p>
         </div>
         <div className="overflow-x-auto">
@@ -188,7 +200,9 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
 
       {/* Review */}
       <section>
-        <h2 className="text-lg font-semibold">Review: incorrect and unanswered questions</h2>
+        <h2 className="text-lg font-semibold">
+          Review: incorrect and unanswered questions{r.pending > 0 ? ", and answers awaiting your tutor" : ""}
+        </h2>
         <p className="mt-0.5 text-sm text-muted-foreground">
           {r.review.length
             ? `${r.review.length} question${r.review.length === 1 ? "" : "s"} with the correct answer and a worked solution.`
@@ -221,10 +235,14 @@ function ReviewCard({ q }: { q: ReviewItem }) {
         <span
           className={cn(
             "ml-auto rounded-full px-2.5 py-0.5 font-medium",
-            q.status === "incorrect" ? "bg-danger-soft text-danger" : "bg-surface-muted text-muted-foreground",
+            q.status === "incorrect"
+              ? "bg-danger-soft text-danger"
+              : q.status === "pending"
+                ? "bg-primary-soft text-primary"
+                : "bg-surface-muted text-muted-foreground",
           )}
         >
-          {q.status === "incorrect" ? "Incorrect" : "Not answered"}
+          {q.status === "incorrect" ? "Incorrect" : q.status === "pending" ? "Awaiting your tutor" : "Not answered"}
         </span>
       </div>
       {q.type === "true_false" && (
@@ -236,7 +254,20 @@ function ReviewCard({ q }: { q: ReviewItem }) {
         <img src={q.media} alt="Figure" className="mt-4 max-h-64 rounded-lg border bg-white p-2" />
       )}
 
-      {q.options && q.type !== "true_false" ? (
+      {q.type === "written" ? (
+        <div className="mt-4 space-y-3 text-sm">
+          <div className={cn("rounded-lg border px-4 py-3", q.status === "incorrect" && "border-danger/40 bg-danger-soft")}>
+            <p className="text-xs text-muted-foreground">Your answer</p>
+            <p className="mt-0.5 whitespace-pre-wrap">{yours}</p>
+          </div>
+          {q.feedback && (
+            <div className="rounded-lg border border-primary/30 bg-primary-soft/60 px-4 py-3">
+              <p className="text-xs font-semibold text-primary">Your tutor&apos;s comment</p>
+              <p className="mt-0.5 whitespace-pre-wrap">{q.feedback}</p>
+            </div>
+          )}
+        </div>
+      ) : q.options && q.type !== "true_false" ? (
         <ul className="mt-4 space-y-2">
           {q.options.map((o, i) => {
             const isCorrect = q.correctAnswer.split(", ").includes(o.text);
@@ -282,7 +313,7 @@ function ReviewCard({ q }: { q: ReviewItem }) {
 
       {q.explanation && (
         <div className="mt-4 rounded-lg bg-surface-muted px-4 py-3 text-sm">
-          <p className="text-xs font-semibold text-muted-foreground">Solution</p>
+          <p className="text-xs font-semibold text-muted-foreground">{q.type === "written" ? "Model answer" : "Solution"}</p>
           <p className="mt-1 leading-relaxed">{q.explanation}</p>
         </div>
       )}

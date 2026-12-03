@@ -1,0 +1,577 @@
+{
+ "source": "Sample_QnA.docx",
+ "batch": "sampleqna",
+ "date": "2026-12-03",
+ "preamble": [],
+ "summary": {
+  "questions": 10,
+  "status": {
+   "fix": 9,
+   "ready": 1
+  },
+  "format": {
+   "written": 9,
+   "numeric": 1
+  },
+  "kind": {
+   "conceptual": 9,
+   "numerical": 1
+  },
+  "level": {
+   "understanding": 9,
+   "analysis": 1
+  },
+  "answer_from": {
+   "none": 9,
+   "end of the worked solution": 1
+  },
+  "figures": 0,
+  "new_topics": {},
+  "batch_flags": [],
+  "coverage": [
+   {
+    "topic": "t1",
+    "title": "Data summary & Types of data",
+    "in_bank": 100,
+    "ready": 1,
+    "fix": 9,
+    "syllabus": {}
+   }
+  ],
+  "uncertain_topics": 0
+ },
+ "questions": [
+  {
+   "id": "sda-sampleqna-001",
+   "status": "fix",
+   "topic": "t1",
+   "topic_title": "Data summary & Types of data",
+   "confidence": "0.90",
+   "format": "written",
+   "kind": "conceptual",
+   "level": "understanding",
+   "question": "Define Mean, Median and Mode",
+   "answer": "",
+   "accepted": "",
+   "unit": "",
+   "tolerance": "",
+   "explanation": "Mean: The arithmetic average of all values in a dataset. Median: The middle value when numbers are ordered. Mode: The value that occurs most frequently in a dataset.",
+   "media": "",
+   "flags": [
+    {
+     "level": "note",
+     "text": "written answer: marked by the tutor against the model answer in 'explanation'"
+    },
+    {
+     "level": "warning",
+     "text": "the heading puts this in 'Data summary & Types of data', but it reads like 'Descriptive statistics' (0.66)"
+    }
+   ],
+   "source_ref": "Q1",
+   "option_a": "",
+   "option_b": "",
+   "option_c": "",
+   "option_d": "",
+   "option_e": "",
+   "option_f": "",
+   "options": [],
+   "candidates": [
+    [
+     "t2",
+     0.66
+    ],
+    [
+     "t6",
+     0.24
+    ],
+    [
+     "t3",
+     0.09
+    ]
+   ],
+   "nearest": [
+    "sda-t6-q046",
+    0.694
+   ],
+   "answer_from": ""
+  },
+  {
+   "id": "sda-sampleqna-002",
+   "status": "fix",
+   "topic": "t1",
+   "topic_title": "Data summary & Types of data",
+   "confidence": "0.90",
+   "format": "written",
+   "kind": "conceptual",
+   "level": "understanding",
+   "question": "What is Variance?",
+   "answer": "",
+   "accepted": "",
+   "unit": "",
+   "tolerance": "",
+   "explanation": "Variance over a dataset measures how far the data points are spread out from the mean. It is calculated as the average of squared deviations from the mean. A high variance means data points are widely spread.",
+   "media": "",
+   "flags": [
+    {
+     "level": "note",
+     "text": "written answer: marked by the tutor against the model answer in 'explanation'"
+    },
+    {
+     "level": "warning",
+     "text": "the heading puts this in 'Data summary & Types of data', but it reads like 'Descriptive statistics' (0.63)"
+    }
+   ],
+   "source_ref": "Q2",
+   "option_a": "",
+   "option_b": "",
+   "option_c": "",
+   "option_d": "",
+   "option_e": "",
+   "option_f": "",
+   "options": [],
+   "candidates": [
+    [
+     "t2",
+     0.63
+    ],
+    [
+     "t5",
+     0.28
+    ],
+    [
+     "t6",
+     0.08
+    ]
+   ],
+   "nearest": [
+    "sda-t2-q022",
+    0.399
+   ],
+   "answer_from": ""
+  },
+  {
+   "id": "sda-sampleqna-003",
+   "status": "ready",
+   "topic": "t1",
+   "topic_title": "Data summary & Types of data",
+   "confidence": "0.90",
+   "format": "written",
+   "kind": "conceptual",
+   "level": "understanding",
+   "question": "What is the difference between Population and Sample?",
+   "answer": "",
+   "accepted": "",
+   "unit": "",
+   "tolerance": "",
+   "explanation": "A population is the complete set of items or individuals that one wants to study. For example all students in a school. A sample is a smaller subset taken from the population for analysis e.g., 50 students chosen randomly. Samples are used because studying the entire population is often impractical.",
+   "media": "",
+   "flags": [
+    {
+     "level": "note",
+     "text": "written answer: marked by the tutor against the model answer in 'explanation'"
+    }
+   ],
+   "source_ref": "Q3",
+   "option_a": "",
+   "option_b": "",
+   "option_c": "",
+   "option_d": "",
+   "option_e": "",
+   "option_f": "",
+   "options": [],
+   "candidates": [
+    [
+     "t7",
+     0.6
+    ],
+    [
+     "t8",
+     0.18
+    ],
+    [
+     "t1",
+     0.12
+    ]
+   ],
+   "nearest": [
+    "sda-t7-q017",
+    0.225
+   ],
+   "answer_from": ""
+  },
+  {
+   "id": "sda-sampleqna-004",
+   "status": "fix",
+   "topic": "t1",
+   "topic_title": "Data summary & Types of data",
+   "confidence": "0.90",
+   "format": "written",
+   "kind": "conceptual",
+   "level": "understanding",
+   "question": "What is a Normal Distribution?",
+   "answer": "",
+   "accepted": "",
+   "unit": "",
+   "tolerance": "",
+   "explanation": "A normal distribution is a bell-shaped curve where most data points lie near the mean. It is symmetric, with mean = median = mode. Many natural phenomena like heights and exam scores follow this distribution.",
+   "media": "",
+   "flags": [
+    {
+     "level": "note",
+     "text": "written answer: marked by the tutor against the model answer in 'explanation'"
+    },
+    {
+     "level": "warning",
+     "text": "the heading puts this in 'Data summary & Types of data', but it reads like 'Specific distributions' (0.99)"
+    }
+   ],
+   "source_ref": "Q4",
+   "option_a": "",
+   "option_b": "",
+   "option_c": "",
+   "option_d": "",
+   "option_e": "",
+   "option_f": "",
+   "options": [],
+   "candidates": [
+    [
+     "t6",
+     0.99
+    ],
+    [
+     "t7",
+     0.01
+    ]
+   ],
+   "nearest": [
+    "sda-t6-q048",
+    0.387
+   ],
+   "answer_from": ""
+  },
+  {
+   "id": "sda-sampleqna-005",
+   "status": "fix",
+   "topic": "t1",
+   "topic_title": "Data summary & Types of data",
+   "confidence": "0.90",
+   "format": "written",
+   "kind": "conceptual",
+   "level": "understanding",
+   "question": "What is a Uniform Distribution?",
+   "answer": "",
+   "accepted": "",
+   "unit": "",
+   "tolerance": "",
+   "explanation": "A uniform distribution is a probability distribution in which all possible outcomes have the same probability of occurring. For example, when rolling a fair six-sided die, each outcome (1 to 6) has an equal probability of 1/6.",
+   "media": "",
+   "flags": [
+    {
+     "level": "note",
+     "text": "written answer: marked by the tutor against the model answer in 'explanation'"
+    },
+    {
+     "level": "warning",
+     "text": "the heading puts this in 'Data summary & Types of data', but it reads like 'Specific distributions' (0.89)"
+    }
+   ],
+   "source_ref": "Q5",
+   "option_a": "",
+   "option_b": "",
+   "option_c": "",
+   "option_d": "",
+   "option_e": "",
+   "option_f": "",
+   "options": [],
+   "candidates": [
+    [
+     "t6",
+     0.89
+    ],
+    [
+     "t7",
+     0.11
+    ]
+   ],
+   "nearest": [
+    "sda-t6-q086",
+    0.398
+   ],
+   "answer_from": ""
+  },
+  {
+   "id": "sda-sampleqna-006",
+   "status": "fix",
+   "topic": "t1",
+   "topic_title": "Data summary & Types of data",
+   "confidence": "0.90",
+   "format": "written",
+   "kind": "conceptual",
+   "level": "understanding",
+   "question": "Define Percentiles and Quartiles.",
+   "answer": "",
+   "accepted": "",
+   "unit": "",
+   "tolerance": "",
+   "explanation": "Percentiles: Divide data into 100 equal parts. Example: 90th percentile is the value below which 90% of observations lie. Quartiles: Divide data into 4 equal parts (Q1 = 25%, Q2 = median, Q3 = 75%).",
+   "media": "",
+   "flags": [
+    {
+     "level": "note",
+     "text": "written answer: marked by the tutor against the model answer in 'explanation'"
+    },
+    {
+     "level": "warning",
+     "text": "the heading puts this in 'Data summary & Types of data', but it reads like 'Data Visualization' (0.84)"
+    }
+   ],
+   "source_ref": "Q6",
+   "option_a": "",
+   "option_b": "",
+   "option_c": "",
+   "option_d": "",
+   "option_e": "",
+   "option_f": "",
+   "options": [],
+   "candidates": [
+    [
+     "t3",
+     0.84
+    ],
+    [
+     "t6",
+     0.16
+    ]
+   ],
+   "nearest": [
+    "sda-t6-q099",
+    0.316
+   ],
+   "answer_from": ""
+  },
+  {
+   "id": "sda-sampleqna-007",
+   "status": "fix",
+   "topic": "t1",
+   "topic_title": "Data summary & Types of data",
+   "confidence": "0.90",
+   "format": "written",
+   "kind": "conceptual",
+   "level": "understanding",
+   "question": "What is a Boxplot used for?",
+   "answer": "",
+   "accepted": "",
+   "unit": "",
+   "tolerance": "",
+   "explanation": "A boxplot shows the distribution of data using the median, quartiles (Q1 and Q3), whiskers and outliers. It helps identify the spread, skewness and potential outliers in the data and is useful for comparing distributions across different groups.",
+   "media": "",
+   "flags": [
+    {
+     "level": "note",
+     "text": "written answer: marked by the tutor against the model answer in 'explanation'"
+    },
+    {
+     "level": "warning",
+     "text": "the heading puts this in 'Data summary & Types of data', but it reads like 'Data Visualization' (0.63)"
+    }
+   ],
+   "source_ref": "Q7",
+   "option_a": "",
+   "option_b": "",
+   "option_c": "",
+   "option_d": "",
+   "option_e": "",
+   "option_f": "",
+   "options": [],
+   "candidates": [
+    [
+     "t3",
+     0.63
+    ],
+    [
+     "t9",
+     0.08
+    ],
+    [
+     "t8",
+     0.08
+    ]
+   ],
+   "nearest": [
+    "sda-t9-q024",
+    0.134
+   ],
+   "answer_from": ""
+  },
+  {
+   "id": "sda-sampleqna-008",
+   "status": "fix",
+   "topic": "t1",
+   "topic_title": "Data summary & Types of data",
+   "confidence": "0.90",
+   "format": "written",
+   "kind": "conceptual",
+   "level": "understanding",
+   "question": "What is a Sampling Bias?",
+   "answer": "",
+   "accepted": "",
+   "unit": "",
+   "tolerance": "",
+   "explanation": "Sampling bias occurs when the selected sample is not representative of the entire population. Example: Surveying only city residents to estimate national opinions. This leads to inaccurate results.",
+   "media": "",
+   "flags": [
+    {
+     "level": "note",
+     "text": "written answer: marked by the tutor against the model answer in 'explanation'"
+    },
+    {
+     "level": "warning",
+     "text": "the heading puts this in 'Data summary & Types of data', but it reads like 'Sampling from a population' (1.00)"
+    }
+   ],
+   "source_ref": "Q8",
+   "option_a": "",
+   "option_b": "",
+   "option_c": "",
+   "option_d": "",
+   "option_e": "",
+   "option_f": "",
+   "options": [],
+   "candidates": [
+    [
+     "t7",
+     1.0
+    ]
+   ],
+   "nearest": [
+    "sda-t7-q017",
+    0.352
+   ],
+   "answer_from": ""
+  },
+  {
+   "id": "sda-sampleqna-009",
+   "status": "fix",
+   "topic": "t1",
+   "topic_title": "Data summary & Types of data",
+   "confidence": "0.90",
+   "format": "numeric",
+   "kind": "numerical",
+   "level": "analysis",
+   "question": "Find the Population variance of the data [5, 7, 9, 10, 14, 15]",
+   "answer": "12.67",
+   "accepted": "",
+   "unit": "",
+   "tolerance": "",
+   "explanation": "Mean(x) = (5 + 7 + 9 + 10 + 14 + 15) / 6 = 10 Variance = ( 25 + 9 + 1 + 0 + 16 + 25) / 6 = 76/6 = 12.67\nThus, the variance of the data is 12.67",
+   "media": "",
+   "flags": [
+    {
+     "level": "note",
+     "text": "the answer was read from the end of the worked solution; check it"
+    },
+    {
+     "level": "note",
+     "text": "no tolerance given: graded to the precision of the answer"
+    },
+    {
+     "level": "warning",
+     "text": "the heading puts this in 'Data summary & Types of data', but it reads like 'Descriptive statistics' (0.77)"
+    },
+    {
+     "level": "warning",
+     "text": "very similar to sda-t2-q063 (1.00): 'Find the population variance of the data 17, 15, 6, 13, 14.'"
+    }
+   ],
+   "source_ref": "Q9",
+   "option_a": "",
+   "option_b": "",
+   "option_c": "",
+   "option_d": "",
+   "option_e": "",
+   "option_f": "",
+   "options": [],
+   "candidates": [
+    [
+     "t2",
+     0.77
+    ],
+    [
+     "t5",
+     0.14
+    ],
+    [
+     "t1",
+     0.05
+    ]
+   ],
+   "nearest": [
+    "sda-t2-q063",
+    1.0
+   ],
+   "answer_from": "end of the worked solution"
+  },
+  {
+   "id": "sda-sampleqna-010",
+   "status": "fix",
+   "topic": "t1",
+   "topic_title": "Data summary & Types of data",
+   "confidence": "0.90",
+   "format": "written",
+   "kind": "conceptual",
+   "level": "understanding",
+   "question": "What is covariance of a data set?",
+   "answer": "",
+   "accepted": "",
+   "unit": "",
+   "tolerance": "",
+   "explanation": "Covariance measures how the random variables are related to each other and how the change in one variable can affect the change in other variables.",
+   "media": "",
+   "flags": [
+    {
+     "level": "note",
+     "text": "written answer: marked by the tutor against the model answer in 'explanation'"
+    },
+    {
+     "level": "warning",
+     "text": "the heading puts this in 'Data summary & Types of data', but it reads like 'Descriptive statistics' (0.62)"
+    }
+   ],
+   "source_ref": "Q10",
+   "option_a": "",
+   "option_b": "",
+   "option_c": "",
+   "option_d": "",
+   "option_e": "",
+   "option_f": "",
+   "options": [],
+   "candidates": [
+    [
+     "t2",
+     0.62
+    ],
+    [
+     "t3",
+     0.21
+    ],
+    [
+     "t5",
+     0.15
+    ]
+   ],
+   "nearest": [
+    "sda-t2-q086",
+    0.379
+   ],
+   "answer_from": ""
+  }
+ ],
+ "accepted": [
+  {
+   "date": "2026-12-03",
+   "ready": 10,
+   "dropped": [],
+   "left_in_inbox": []
+  }
+ ]
+}

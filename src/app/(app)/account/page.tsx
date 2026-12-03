@@ -97,7 +97,7 @@ export default async function AccountPage({
                     </td>
                     <td className="px-3 py-3">
                       {PLAN_LABEL[p.plan]}
-                      {p.topicId ? ` · ${topicTitle(p.topicId)}` : ""}
+                      {p.topicId ? ` · ${topicTitle(p.courseId, p.topicId)}` : ""}
                       <span className="block text-xs text-muted-foreground">{p.course}</span>
                     </td>
                     <td className="px-3 py-3 text-right tabular-nums">₹{p.amountInr.toLocaleString("en-IN")}</td>

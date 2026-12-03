@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
 import { getCourseTopic } from "@/lib/data/store";
 import { getCourseOffer } from "@/lib/server/tests";
+import { requireTeacher } from "@/lib/server/auth";
 import { VariantPreview } from "@/components/teacher/variant-preview";
 
 export default async function TeacherTopicPage({
@@ -10,7 +11,7 @@ export default async function TeacherTopicPage({
   params: Promise<{ courseId: string; topicId: string }>;
 }) {
   const { courseId, topicId } = await params;
-  const course = getCourseOffer(courseId);
+  const course = getCourseOffer(courseId, await requireTeacher());
   const topic = getCourseTopic(courseId, topicId);
   if (!course || !topic) notFound();
 

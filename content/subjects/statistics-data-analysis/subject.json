@@ -1,0 +1,553 @@
+{
+  "id": "statistics-data-analysis",
+  "title": "Statistics & Data Analysis",
+  "subtitle": "Descriptive statistics, probability, inference and regression",
+  "subject": "Statistics",
+  "description": "Full-length tests across the whole syllabus, plus topic-wise Part Tests: data summary, descriptive statistics, visualisation, probability, random variables, the binomial and normal distributions, sampling, confidence intervals, hypothesis tests, and simple and multiple regression.",
+  "status": "draft",
+  "version": "0.1.0",
+  "id_prefix": "sda",
+  "seed": 1000,
+  "questions_per_topic": 100,
+  "instances_per_question": 5,
+  "tests": {
+    "full_tests": 10,
+    "questions_per_full_test": 100,
+    "full_test_minutes": 120,
+    "part_test_questions": 50,
+    "trial_tests": 2,
+    "trial_questions": 10
+  },
+  "prices": {
+    "full": 1500,
+    "part_topic": 99,
+    "part_pass": 1900,
+    "bundle": 2999,
+    "pass_credit_days": 30
+  },
+  "verification": {
+    "min_questions_per_topic": 100,
+    "min_concepts_per_topic": 4,
+    "max_concept_share": 0.35,
+    "min_syllabus_hits": 2,
+    "require_expert_signoff": true
+  },
+  "topics": [
+    {
+      "id": "t1",
+      "title": "Data summary & Types of data",
+      "blurb": "Data summary, types of data.",
+      "syllabus": [
+        {
+          "item": "Data summary",
+          "keywords": [
+            "frequency",
+            "cumulative",
+            "range",
+            "class mark",
+            "class width",
+            "percentage"
+          ]
+        },
+        {
+          "item": "Types of data",
+          "keywords": [
+            "nominal",
+            "ordinal",
+            "interval",
+            "ratio",
+            "discrete",
+            "continuous",
+            "categorical",
+            "qualitative",
+            "quantitative",
+            "cross-sectional",
+            "time-series",
+            "primary data",
+            "parameter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Descriptive statistics",
+      "blurb": "Mean, median, standard deviation, covariance, correlation.",
+      "syllabus": [
+        {
+          "item": "Mean",
+          "keywords": [
+            "mean"
+          ]
+        },
+        {
+          "item": "Median",
+          "keywords": [
+            "median"
+          ]
+        },
+        {
+          "item": "Standard deviation",
+          "keywords": [
+            "standard deviation",
+            "variance",
+            "z-score",
+            "coefficient of variation"
+          ]
+        },
+        {
+          "item": "Covariance",
+          "keywords": [
+            "covariance"
+          ]
+        },
+        {
+          "item": "Correlation",
+          "keywords": [
+            "correlation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Data Visualization",
+      "blurb": "Stem & leaf display, box plot.",
+      "syllabus": [
+        {
+          "item": "Stem & leaf display",
+          "keywords": [
+            "stem-and-leaf",
+            "stem and leaf",
+            "stem & leaf"
+          ]
+        },
+        {
+          "item": "Box plot",
+          "keywords": [
+            "box plot",
+            "boxplot",
+            "quartile",
+            "interquartile",
+            "outlier",
+            "whisker",
+            "five-number"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Probability",
+      "blurb": "Algebra of events, conditional probability, independence.",
+      "syllabus": [
+        {
+          "item": "Algebra of events",
+          "keywords": [
+            "∪",
+            "∩",
+            "union",
+            "complement",
+            "mutually exclusive",
+            "sample space",
+            "de morgan"
+          ]
+        },
+        {
+          "item": "Conditional probability",
+          "keywords": [
+            "conditional",
+            "p(a | b)",
+            "bayes",
+            "tests positive",
+            "given"
+          ]
+        },
+        {
+          "item": "Independence",
+          "keywords": [
+            "independent",
+            "independence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Random variables",
+      "blurb": "Probability mass function, mean, variance, std dev, covariance, correlation.",
+      "syllabus": [
+        {
+          "item": "Probability mass function",
+          "keywords": [
+            "p(x =",
+            "probability mass function",
+            "pmf"
+          ]
+        },
+        {
+          "item": "Mean",
+          "keywords": [
+            "e(x)",
+            "expected value",
+            "expectation"
+          ]
+        },
+        {
+          "item": "Variance",
+          "keywords": [
+            "var(",
+            "variance"
+          ]
+        },
+        {
+          "item": "Std dev",
+          "keywords": [
+            "standard deviation"
+          ]
+        },
+        {
+          "item": "Covariance",
+          "keywords": [
+            "cov(",
+            "covariance"
+          ]
+        },
+        {
+          "item": "Correlation",
+          "keywords": [
+            "correlation",
+            "ρ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Specific distributions",
+      "blurb": "Binomial, normal.",
+      "syllabus": [
+        {
+          "item": "Binomial",
+          "keywords": [
+            "binomial"
+          ]
+        },
+        {
+          "item": "Normal",
+          "keywords": [
+            "normal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Sampling from a population",
+      "blurb": "Central Limit Theorem.",
+      "syllabus": [
+        {
+          "item": "Central Limit Theorem",
+          "keywords": [
+            "central limit",
+            "sample mean",
+            "standard error",
+            "sampling distribution",
+            "sample proportion",
+            "sampling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t8",
+      "title": "Confidence interval",
+      "blurb": "Mean of a continuous population, binomial proportion.",
+      "syllabus": [
+        {
+          "item": "Mean of a continuous population",
+          "keywords": [
+            "confidence interval for the mean",
+            "for the mean",
+            "margin of error",
+            "estimates the mean",
+            "t ="
+          ]
+        },
+        {
+          "item": "Binomial proportion",
+          "keywords": [
+            "proportion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t9",
+      "title": "Hypothesis testing & inference",
+      "blurb": "Tests of significance, types of error, tests for means.",
+      "syllabus": [
+        {
+          "item": "Tests of significance",
+          "keywords": [
+            "significance",
+            "p-value",
+            "critical value",
+            "reject",
+            "test statistic"
+          ]
+        },
+        {
+          "item": "Types of error",
+          "keywords": [
+            "type i",
+            "type ii",
+            "power"
+          ]
+        },
+        {
+          "item": "Tests for means",
+          "keywords": [
+            "h₀: μ",
+            "μ₁ = μ₂",
+            "z test",
+            "t test",
+            "paired"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "title": "Simple linear regression",
+      "blurb": "One predictor model, inference, t & F tests, r-squared (coefficient of determination), standard error of estimate, prediction, residual analysis, regression diagnostics.",
+      "syllabus": [
+        {
+          "item": "One predictor model",
+          "keywords": [
+            "slope",
+            "intercept",
+            "regression line",
+            "fitted line",
+            "least-squares"
+          ]
+        },
+        {
+          "item": "Inference",
+          "keywords": [
+            "h₀: β",
+            "standard error",
+            "t statistic"
+          ]
+        },
+        {
+          "item": "T & F tests",
+          "keywords": [
+            "t statistic",
+            "f statistic",
+            "t test",
+            "f test"
+          ]
+        },
+        {
+          "item": "R-squared (coefficient of determination)",
+          "keywords": [
+            "r²",
+            "coefficient of determination",
+            "r-squared"
+          ]
+        },
+        {
+          "item": "Standard error of estimate",
+          "keywords": [
+            "standard error of the estimate",
+            "s_e"
+          ]
+        },
+        {
+          "item": "Prediction",
+          "keywords": [
+            "predicted",
+            "prediction",
+            "predict"
+          ]
+        },
+        {
+          "item": "Residual analysis",
+          "keywords": [
+            "residual"
+          ]
+        },
+        {
+          "item": "Regression diagnostics",
+          "keywords": [
+            "residual plot",
+            "leverage",
+            "funnel",
+            "extrapolation",
+            "assumption"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t11",
+      "title": "Multiple regression",
+      "blurb": "T & F tests, r-squared (coefficient of determination), standard error of estimate, interpretation of coefficients, prediction, residual analysis, regression diagnostics, model repair, multicollinearity, model building, transformations.",
+      "syllabus": [
+        {
+          "item": "T & F tests",
+          "keywords": [
+            "t statistic",
+            "f statistic",
+            "f test",
+            "t test"
+          ]
+        },
+        {
+          "item": "R-squared (coefficient of determination)",
+          "keywords": [
+            "r²",
+            "adjusted r²",
+            "coefficient of determination"
+          ]
+        },
+        {
+          "item": "Standard error of estimate",
+          "keywords": [
+            "standard error of the estimate",
+            "s_e"
+          ]
+        },
+        {
+          "item": "Interpretation of coefficients",
+          "keywords": [
+            "coefficient",
+            "holding",
+            "partial"
+          ]
+        },
+        {
+          "item": "Prediction",
+          "keywords": [
+            "prediction",
+            "predicted",
+            "predicting"
+          ]
+        },
+        {
+          "item": "Residual analysis",
+          "keywords": [
+            "residual"
+          ]
+        },
+        {
+          "item": "Regression diagnostics",
+          "keywords": [
+            "residual plot",
+            "assumption",
+            "pattern"
+          ]
+        },
+        {
+          "item": "Model repair",
+          "keywords": [
+            "model repair",
+            "transform",
+            "refit"
+          ]
+        },
+        {
+          "item": "Multicollinearity",
+          "keywords": [
+            "multicollinearity",
+            "vif",
+            "variance inflation",
+            "correlated"
+          ]
+        },
+        {
+          "item": "Model building",
+          "keywords": [
+            "forward selection",
+            "backward",
+            "dummy",
+            "interaction"
+          ]
+        },
+        {
+          "item": "Transformations",
+          "keywords": [
+            "logarithm",
+            "transformation",
+            "log"
+          ]
+        }
+      ]
+    }
+  ],
+  "plausibility": {
+    "use_defaults": false,
+    "laws": [
+      {
+        "name": "A probability lies between 0 and 1",
+        "asked": [
+          "probability",
+          "p-value",
+          "relative frequency",
+          "power"
+        ],
+        "percent_range": [
+          0,
+          100
+        ],
+        "fraction_range": [
+          0,
+          1
+        ],
+        "level": "error"
+      },
+      {
+        "name": "A correlation lies between -1 and 1",
+        "asked": [
+          "correlation"
+        ],
+        "fraction_range": [
+          -1,
+          1
+        ],
+        "level": "error"
+      },
+      {
+        "name": "R-squared lies between 0 and 1",
+        "asked": [
+          "r²",
+          "r-squared",
+          "coefficient of determination"
+        ],
+        "percent_range": [
+          0,
+          100
+        ],
+        "fraction_range": [
+          0,
+          1
+        ],
+        "level": "error"
+      },
+      {
+        "name": "A variance or standard deviation cannot be negative",
+        "asked": [
+          "variance",
+          "standard deviation",
+          "standard error"
+        ],
+        "fraction_range": [
+          0,
+          1e+18
+        ],
+        "level": "error"
+      }
+    ]
+  }
+}

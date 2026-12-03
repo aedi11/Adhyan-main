@@ -13,6 +13,7 @@ export const FORMAT_LABEL: Record<string, string> = {
   true_false: "True / False",
   integer: "Short answer (numeric)",
   fill_blank: "Short answer",
+  written: "Written answer (tutor-marked)",
 };
 
 export function VariantPreview({

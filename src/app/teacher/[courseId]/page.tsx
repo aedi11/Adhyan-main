@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
 import { getCourseTopicSummaries, perTopicLabel } from "@/lib/data/store";
 import { getCourseOffer } from "@/lib/server/tests";
+import { requireTeacher } from "@/lib/server/auth";
 
 export default async function TeacherCoursePage({
   params,
@@ -12,7 +13,7 @@ export default async function TeacherCoursePage({
   params: Promise<{ courseId: string }>;
 }) {
   const { courseId } = await params;
-  const course = getCourseOffer(courseId);
+  const course = getCourseOffer(courseId, await requireTeacher());
   if (!course) notFound();
   const topics = getCourseTopicSummaries(courseId);
 
@@ -35,7 +36,7 @@ export default async function TeacherCoursePage({
       <Card className="p-5 text-sm">
         <p className="font-semibold">How each test is assembled</p>
         <p className="mt-1 text-muted-foreground">
-          Every test has {course.questionsPerTest} questions in 2 hours, with {perTopicLabel()} from each
+          Every test has {course.questionsPerTest} questions in {course.durationSec % 3600 === 0 ? `${course.durationSec / 3600} hours` : `${Math.round(course.durationSec / 60)} minutes`}, with {perTopicLabel(topics.length, course.questionsPerTest)} from each
           of the {topics.length} topics, in syllabus order. Questions are drawn per student, and each
           numerical question is served with one of several re-computed value sets, so two students
           never share a paper. Students on the free trial get a {course.trialQuestions}-question paper

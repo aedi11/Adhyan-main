@@ -3,23 +3,16 @@ import { cache } from "react";
 import crypto from "node:crypto";
 import type { PublicVariant } from "@/lib/domain/types";
 import { generateVariant, hashSeed, toPublicVariant } from "@/lib/domain/transform";
-import { gradeAnswer, type SubmittedAnswer } from "@/lib/domain/grading";
+import { gradeAnswer, isTutorMarked, type SubmittedAnswer } from "@/lib/domain/grading";
 import {
   answerKeyToText,
   ELL100_ID,
   getQuestion,
   seededShuffle,
-  selectEll100Questions,
+  selectFullTestQuestions,
   submittedToText,
 } from "@/lib/data/store";
-import {
-  ELL1000_COURSE_SUBTITLE,
-  ELL1000_COURSE_TITLE,
-  ELL1000_TOPICS,
-  ELL1000_TOTAL,
-} from "@/lib/data/ell1000";
-import { ELL100_TEST_COUNT, TEST_QUESTION_COUNT } from "@/lib/data/ell100-topics";
-import { TEST_DURATION_SEC } from "@/lib/config";
+import { COURSE_BANKS, courseBank, topicTitleOf, type BankTopic, type CourseBank } from "@/lib/data/courses";
 import { repo, type Plan, type Purchase, type QuestionOutcome, type TestAttempt, type TestKind } from "./repo";
 import type { SessionUser } from "./auth";
 import { createRazorpayOrder, razorpayConfig } from "./razorpay";
@@ -51,46 +44,59 @@ export interface CourseOffer {
   trialQuestions: number; // questions in each free trial paper
   trialDurationSec: number;
   passCreditDays: number; // single-topic spend counts towards the Pass within this window
+  /** "draft" courses are visible only to teachers and admins. */
+  status: "published" | "draft";
 }
 
-/** Same pace everywhere: 2 h / 100 Q = 72 s per question. */
-const SEC_PER_Q = TEST_DURATION_SEC / TEST_QUESTION_COUNT;
-
-export const ELL_OFFER: CourseOffer = {
-  id: ELL100_ID,
-  title: ELL1000_COURSE_TITLE,
-  subtitle: ELL1000_COURSE_SUBTITLE,
-  description:
-    "Full-length tests across the whole syllabus, plus topic-wise Part Tests: circuit elements, network analysis and theorems, transients, AC and three-phase circuits, electronics, magnetic circuits and electrical machines.",
-  subject: "Electrical Engineering",
-  questionBank: ELL1000_TOTAL,
-  topicCount: ELL1000_TOPICS.length,
-  testCount: ELL100_TEST_COUNT,
-  questionsPerTest: TEST_QUESTION_COUNT,
-  durationSec: TEST_DURATION_SEC,
-  partQuestions: 50,
-  partDurationSec: Math.round(SEC_PER_Q * 50),
-  prices: { full: 1500, partTopic: 99, partPass: 1900, bundle: 2999 },
-  trialTests: 2,
-  trialQuestions: 10,
-  trialDurationSec: Math.round(SEC_PER_Q * 10),
-  passCreditDays: 30,
-};
-
-const OFFERS = [ELL_OFFER];
-
-export function listCourses(): CourseOffer[] {
-  return OFFERS;
+/** A course's offer, from the manifest its pipeline build wrote. */
+function offerFor(b: CourseBank): CourseOffer {
+  const m = b.manifest;
+  const t = m.tests;
+  const secPerQ = (t.full_test_minutes * 60) / t.questions_per_full_test; // same pace in every paper
+  return {
+    id: b.id,
+    title: m.title,
+    subtitle: m.subtitle ?? "",
+    description: m.description ?? "",
+    subject: m.subject ?? "",
+    questionBank: b.questions.length,
+    topicCount: b.topics.length,
+    testCount: t.full_tests,
+    questionsPerTest: t.questions_per_full_test,
+    durationSec: t.full_test_minutes * 60,
+    partQuestions: t.part_test_questions,
+    partDurationSec: Math.round(secPerQ * t.part_test_questions),
+    prices: { full: m.prices.full, partTopic: m.prices.part_topic, partPass: m.prices.part_pass, bundle: m.prices.bundle },
+    trialTests: t.trial_tests,
+    trialQuestions: t.trial_questions,
+    trialDurationSec: Math.round(secPerQ * t.trial_questions),
+    passCreditDays: m.prices.pass_credit_days,
+    status: m.status === "published" ? "published" : "draft",
+  };
 }
 
-export function getCourseOffer(courseId: string): CourseOffer | undefined {
-  return OFFERS.find((c) => c.id === courseId);
+const OFFERS = COURSE_BANKS.map(offerFor);
+
+export const ELL_OFFER: CourseOffer = OFFERS.find((o) => o.id === ELL100_ID)!;
+
+/** Published courses for everyone; drafts only for teachers and admins, to check them first. */
+export const canSeeCourse = (o: CourseOffer, user?: SessionUser | null) =>
+  o.status === "published" || !!(user?.isAdmin || user?.isTeacher);
+
+export function listCourses(user?: SessionUser | null): CourseOffer[] {
+  return OFFERS.filter((o) => canSeeCourse(o, user));
+}
+
+export function getCourseOffer(courseId: string, user?: SessionUser | null): CourseOffer | undefined {
+  const o = OFFERS.find((c) => c.id === courseId);
+  return o && canSeeCourse(o, user) ? o : undefined;
 }
 
 const TOPIC_OF = new Map<string, string>();
-for (const t of ELL1000_TOPICS) for (const qid of t.questionIds) TOPIC_OF.set(qid, t.id);
-const TOPIC_TITLE = new Map(ELL1000_TOPICS.map((t) => [t.id, t.title]));
-export const topicTitle = (id: string) => TOPIC_TITLE.get(id) ?? "Other";
+for (const b of COURSE_BANKS) for (const [qid, tid] of b.topicOf) TOPIC_OF.set(qid, tid);
+/** A topic's title within its course (every course has its own "t1"). */
+export const topicTitle = (courseId: string, topicId: string) => topicTitleOf(courseId, topicId);
+const topicsOf = (courseId: string): BankTopic[] => courseBank(courseId)?.topics ?? [];
 
 // ───────────────────────── Access & plans ─────────────────────────
 
@@ -155,7 +161,7 @@ export function quote(offer: CourseOffer, access: Access, plan: Plan, topicId = 
       return make("Full Test Series", prices.full, 0, access.full);
     case "part_topic":
       return make(
-        `Part Test: ${topicTitle(topicId)}`,
+        `Part Test: ${topicTitle(offer.id, topicId)}`,
         prices.partTopic,
         0,
         canTakePart(access, topicId),
@@ -186,7 +192,7 @@ export async function completeSimulatedPurchase(
 ) {
   const offer = getCourseOffer(courseId);
   if (!offer) throw new Error("Course not found");
-  if (plan === "part_topic" && !TOPIC_TITLE.has(topicId)) throw new Error("Topic not found");
+  if (plan === "part_topic" && !topicsOf(courseId).some((t) => t.id === topicId)) throw new Error("Topic not found");
   const q = quote(offer, await getAccess(user, courseId), plan, plan === "part_topic" ? topicId : "");
   if (q.owned) return;
   await repo().addPurchase({
@@ -218,7 +224,7 @@ export async function startPayment(
 ): Promise<StartPayment> {
   const offer = getCourseOffer(courseId);
   if (!offer) throw new Error("Course not found");
-  if (plan === "part_topic" && !TOPIC_TITLE.has(topicId)) throw new Error("Topic not found");
+  if (plan === "part_topic" && !topicsOf(courseId).some((t) => t.id === topicId)) throw new Error("Topic not found");
   const q = quote(offer, await getAccess(user, courseId), plan, plan === "part_topic" ? topicId : "");
   if (q.owned) return { kind: "owned" };
   if (q.payable <= 0) {
@@ -249,7 +255,7 @@ export async function startPayment(
     orderId: order.id,
     amountPaise: order.amount,
     keyId: cfg.keyId,
-    description: plan === "part_topic" ? `Part Test: ${topicTitle(q.topicId)}` : q.name,
+    description: plan === "part_topic" ? `Part Test: ${topicTitle(courseId, q.topicId)}` : q.name,
   };
 }
 
@@ -317,7 +323,7 @@ function card(
 }
 
 export async function listTests(user: SessionUser, courseId: string) {
-  const offer = getCourseOffer(courseId);
+  const offer = getCourseOffer(courseId, user);
   if (!offer) return null;
   const [access, attempts] = await Promise.all([
     getAccess(user, courseId),
@@ -337,7 +343,7 @@ export async function listTests(user: SessionUser, courseId: string) {
     });
   });
 
-  const parts: TestCard[] = ELL1000_TOPICS.map((t, index) => {
+  const parts: TestCard[] = topicsOf(courseId).map((t, index) => {
     const owned = canTakePart(access, t.id);
     const trial = !owned && index === 0; // Topic 1 is the free Part Test trial
     return card(attempts, {
@@ -358,17 +364,17 @@ export async function listTests(user: SessionUser, courseId: string) {
 
 // ───────────────────────── Starting & taking a test ─────────────────────────
 
-/** Free trial paper: one question from each of 10 topics, seeded per attempt. */
-function selectTrialQuestions(attemptId: string, testIndex: number, count: number): string[] {
-  const topics = seededShuffle(ELL1000_TOPICS, hashSeed(attemptId, "trial-topics", testIndex))
+/** Free trial paper: one question from each of `count` topics, seeded per attempt. */
+function selectTrialQuestions(all: BankTopic[], attemptId: string, testIndex: number, count: number): string[] {
+  const topics = seededShuffle(all, hashSeed(attemptId, "trial-topics", testIndex))
     .slice(0, count)
-    .sort((a, b) => ELL1000_TOPICS.indexOf(a) - ELL1000_TOPICS.indexOf(b));
+    .sort((a, b) => all.indexOf(a) - all.indexOf(b));
   return topics.map((t) => seededShuffle(t.questionIds, hashSeed(attemptId, t.id, testIndex))[0]);
 }
 
 /** Part Test paper: `count` questions from one topic, a fresh draw per attempt. */
-function selectTopicQuestions(attemptId: string, topicIndex: number, count: number): string[] {
-  const t = ELL1000_TOPICS[topicIndex];
+function selectTopicQuestions(all: BankTopic[], attemptId: string, topicIndex: number, count: number): string[] {
+  const t = all[topicIndex];
   return seededShuffle(t.questionIds, hashSeed(attemptId, "part", t.id)).slice(0, count);
 }
 
@@ -385,12 +391,13 @@ export async function startTest(
   if (c.inProgressId) return { ok: true, attemptId: c.inProgressId }; // resume
 
   const id = crypto.randomUUID();
+  const topics = topicsOf(courseId);
   const qids =
     kind === "part"
-      ? selectTopicQuestions(id, testIndex, c.questionCount)
+      ? selectTopicQuestions(topics, id, testIndex, c.questionCount)
       : c.trial
-        ? selectTrialQuestions(id, testIndex, c.questionCount)
-        : selectEll100Questions(id, testIndex);
+        ? selectTrialQuestions(topics, id, testIndex, c.questionCount)
+        : selectFullTestQuestions(topics, id, testIndex, listing.offer.questionsPerTest);
   const variants = qids.map((qid) => generateVariant(getQuestion(qid)!, hashSeed(id, qid)));
   const now = Date.now();
   const title = kind === "part" ? `Part Test · ${c.title}` : c.title;
@@ -491,7 +498,8 @@ async function finalize(
     return {
       questionId: v.questionId,
       topicId: TOPIC_OF.get(v.questionId) ?? "other",
-      status: !answered ? "skipped" : gradeAnswer(v, ans) ? "correct" : "incorrect",
+      // A written answer waits for the tutor; everything else is marked now.
+      status: !answered ? "skipped" : isTutorMarked(v) ? "pending" : gradeAnswer(v, ans) ? "correct" : "incorrect",
       timeSec: Math.max(0, Math.round(timeSpent[v.questionId] ?? 0)),
       yourAnswer: answered ? submittedToText(v, ans) : "—",
       correctAnswer: answerKeyToText(v),
@@ -511,7 +519,8 @@ async function finalize(
 // ───────────────────────── Analysis ─────────────────────────
 // Standard mock-test performance analysis (as used by CBT test-prep
 // platforms): score, accuracy, attempt rate, speed, percentile rank and
-// topic-wise strength classification.
+// topic-wise strength classification. Written answers waiting for the tutor
+// ("pending") count as attempted but are left out of accuracy until marked.
 
 export type Proficiency = "Strong" | "Average" | "Weak" | "Not attempted";
 
@@ -528,31 +537,33 @@ export interface TopicStat {
   total: number;
   attempted: number;
   correct: number;
-  accuracy: number | null; // correct / attempted
+  accuracy: number | null; // correct / marked
   avgTimeSec: number | null;
   level: Proficiency;
 }
 
-function topicStats(outcomes: QuestionOutcome[]): TopicStat[] {
+const isMarked = (o: QuestionOutcome) => o.status === "correct" || o.status === "incorrect";
+
+function topicStats(courseId: string, outcomes: QuestionOutcome[]): TopicStat[] {
   const by = new Map<string, QuestionOutcome[]>();
   for (const o of outcomes) by.set(o.topicId, [...(by.get(o.topicId) ?? []), o]);
-  const order = ELL1000_TOPICS.map((t) => t.id);
+  const order = topicsOf(courseId).map((t) => t.id);
   return [...by.entries()]
     .sort(([x], [y]) => order.indexOf(x) - order.indexOf(y))
     .map(([topicId, list]) => {
-      const attempted = list.filter((o) => o.status !== "skipped");
+      const marked = list.filter(isMarked);
       const correct = list.filter((o) => o.status === "correct").length;
-      const accuracy = attempted.length ? Math.round((correct / attempted.length) * 100) : null;
-      const time = attempted.reduce((s, o) => s + o.timeSec, 0);
+      const accuracy = marked.length ? Math.round((correct / marked.length) * 100) : null;
+      const time = marked.reduce((s, o) => s + o.timeSec, 0);
       return {
         topicId,
-        title: topicTitle(topicId),
+        title: topicTitle(courseId, topicId),
         total: list.length,
-        attempted: attempted.length,
+        attempted: marked.length,
         correct,
         accuracy,
-        avgTimeSec: attempted.length ? Math.round(time / attempted.length) : null,
-        level: proficiency(accuracy, attempted.length),
+        avgTimeSec: marked.length ? Math.round(time / marked.length) : null,
+        level: proficiency(accuracy, marked.length),
       };
     });
 }
@@ -582,10 +593,11 @@ export interface ReviewItem {
   media?: string;
   options?: { id: string; text: string }[];
   unit?: string;
-  status: "incorrect" | "skipped";
+  status: "incorrect" | "skipped" | "pending";
   yourAnswer: string;
   correctAnswer: string;
   explanation?: string;
+  feedback?: string; // the tutor's comment on a written answer
   topic: string;
 }
 
@@ -600,8 +612,9 @@ export interface TestReport {
   correct: number;
   incorrect: number;
   skipped: number;
+  pending: number; // written answers the tutor has not marked yet
   scorePercent: number;
-  accuracy: number; // correct / attempted
+  accuracy: number; // correct / marked
   attemptRate: number; // attempted / total
   timeTakenSec: number;
   durationSec: number;
@@ -609,7 +622,7 @@ export interface TestReport {
   percentile: { percentile: number; rank: number; candidates: number } | null;
   grid: { number: number; status: QuestionOutcome["status"] }[];
   topics: TopicStat[];
-  review: ReviewItem[]; // incorrect + skipped only — correct ones stay hidden
+  review: ReviewItem[]; // incorrect, skipped and awaiting review — correct ones stay hidden
 }
 
 export async function getTestReport(user: SessionUser, attemptId: string): Promise<TestReport | null> {
@@ -618,9 +631,11 @@ export async function getTestReport(user: SessionUser, attemptId: string): Promi
   const o = a.outcomes;
   const correct = o.filter((x) => x.status === "correct").length;
   const incorrect = o.filter((x) => x.status === "incorrect").length;
-  const skipped = o.length - correct - incorrect;
-  const attempted = correct + incorrect;
-  const spent = o.reduce((s, x) => s + x.timeSec, 0);
+  const pending = o.filter((x) => x.status === "pending").length;
+  const skipped = o.length - correct - incorrect - pending;
+  const marked = correct + incorrect;
+  const attempted = marked + pending;
+  const spent = o.filter(isMarked).reduce((s, x) => s + x.timeSec, 0);
 
   const review: ReviewItem[] = [];
   o.forEach((x, i) => {
@@ -633,11 +648,12 @@ export async function getTestReport(user: SessionUser, attemptId: string): Promi
       media: v.media,
       options: v.options,
       unit: v.unit,
-      status: x.status,
+      status: x.status === "pending" ? "pending" : x.status === "incorrect" ? "incorrect" : "skipped",
       yourAnswer: x.yourAnswer,
       correctAnswer: x.correctAnswer,
       explanation: v.explanation,
-      topic: topicTitle(x.topicId),
+      feedback: x.feedback,
+      topic: topicTitle(a.courseId, x.topicId),
     });
   });
 
@@ -652,15 +668,16 @@ export async function getTestReport(user: SessionUser, attemptId: string): Promi
     correct,
     incorrect,
     skipped,
+    pending,
     scorePercent: Math.round((correct / o.length) * 100),
-    accuracy: attempted ? Math.round((correct / attempted) * 100) : 0,
+    accuracy: marked ? Math.round((correct / marked) * 100) : 0,
     attemptRate: Math.round((attempted / o.length) * 100),
     timeTakenSec: a.timeTakenSec ?? 0,
     durationSec: a.durationSec,
-    avgTimePerQuestionSec: attempted ? Math.round(spent / attempted) : 0,
+    avgTimePerQuestionSec: marked ? Math.round(spent / marked) : 0,
     percentile: await percentileFor(a),
     grid: o.map((x, i) => ({ number: i + 1, status: x.status })),
-    topics: topicStats(o),
+    topics: topicStats(a.courseId, o),
     review,
   };
 }
@@ -684,17 +701,20 @@ export interface PerformanceSummary {
 }
 
 export async function getPerformance(user: SessionUser, courseId: string): Promise<PerformanceSummary> {
-  const offer = getCourseOffer(courseId)!;
+  const offer = OFFERS.find((c) => c.id === courseId)!;
   const all = await attemptsOf(user.id, courseId);
   const done = all.filter((a) => a.status === "submitted" && a.outcomes);
   const outcomes = done.flatMap((a) => a.outcomes!);
   const attempted = outcomes.filter((o) => o.status !== "skipped");
+  const marked = outcomes.filter(isMarked);
   const correct = outcomes.filter((o) => o.status === "correct").length;
   const pct = (a: TestAttempt) => Math.round(((a.correct ?? 0) / a.total) * 100);
-  const acc = (a: TestAttempt) =>
-    a.attempted ? Math.round(((a.correct ?? 0) / a.attempted) * 100) : 0;
+  const acc = (a: TestAttempt) => {
+    const m = (a.outcomes ?? []).filter(isMarked).length;
+    return m ? Math.round(((a.correct ?? 0) / m) * 100) : 0;
+  };
 
-  const topics = topicStats(outcomes);
+  const topics = topicStats(courseId, outcomes);
   const ranked = topics.filter((t) => t.accuracy !== null);
   return {
     completedTests: new Set(done.filter((a) => a.kind === "full").map((a) => `${a.testIndex}:${a.trial}`)).size,
@@ -703,10 +723,10 @@ export async function getPerformance(user: SessionUser, courseId: string): Promi
     attemptsTaken: done.length,
     avgScore: done.length ? Math.round(done.reduce((s, a) => s + pct(a), 0) / done.length) : null,
     bestScore: done.length ? Math.max(...done.map(pct)) : null,
-    accuracy: attempted.length ? Math.round((correct / attempted.length) * 100) : null,
+    accuracy: marked.length ? Math.round((correct / marked.length) * 100) : null,
     attemptRate: outcomes.length ? Math.round((attempted.length / outcomes.length) * 100) : null,
-    avgTimePerQuestionSec: attempted.length
-      ? Math.round(attempted.reduce((s, o) => s + o.timeSec, 0) / attempted.length)
+    avgTimePerQuestionSec: marked.length
+      ? Math.round(marked.reduce((s, o) => s + o.timeSec, 0) / marked.length)
       : null,
     questionsSolved: correct,
     trend: done.map((a) => ({
@@ -731,4 +751,80 @@ export async function getPerformance(user: SessionUser, courseId: string): Promi
     strengths: [...ranked].sort((x, y) => y.accuracy! - x.accuracy!).filter((t) => t.level === "Strong").slice(0, 5),
     weaknesses: [...ranked].sort((x, y) => x.accuracy! - y.accuracy!).filter((t) => t.level === "Weak").slice(0, 5),
   };
+}
+
+// ───────────────────────── Tutor marking ─────────────────────────
+// Written answers are never marked automatically: they wait in the tutor's
+// queue (Teacher Studio → To mark). Marking one updates the student's score.
+
+export interface PendingAnswer {
+  attemptId: string;
+  courseId: string;
+  courseTitle: string;
+  testTitle: string;
+  submittedAt: number;
+  student: string;
+  number: number; // question number in the paper
+  questionId: string;
+  topic: string;
+  prompt: string;
+  media?: string;
+  answer: string;
+  modelAnswer: string;
+}
+
+const isStaff = (u: SessionUser) => u.isTeacher || u.isAdmin;
+
+export async function listPendingAnswers(user: SessionUser): Promise<PendingAnswer[]> {
+  if (!isStaff(user)) return [];
+  const attempts = await repo().listPendingReviews();
+  const names = new Map<string, string>();
+  const out: PendingAnswer[] = [];
+  for (const a of attempts) {
+    if (!names.has(a.userId)) {
+      const p = await repo().getProfile(a.userId);
+      names.set(a.userId, p?.fullName || p?.email || "Student");
+    }
+    (a.outcomes ?? []).forEach((o, i) => {
+      if (o.status !== "pending") return;
+      const v = a.variants[i];
+      out.push({
+        attemptId: a.id,
+        courseId: a.courseId,
+        courseTitle: OFFERS.find((c) => c.id === a.courseId)?.title ?? a.courseId,
+        testTitle: a.title,
+        submittedAt: a.submittedAt ?? a.startedAt,
+        student: names.get(a.userId)!,
+        number: i + 1,
+        questionId: o.questionId,
+        topic: topicTitle(a.courseId, o.topicId),
+        prompt: v.prompt,
+        media: v.media,
+        answer: o.yourAnswer,
+        modelAnswer: v.explanation ?? "",
+      });
+    });
+  }
+  return out.sort((x, y) => x.submittedAt - y.submittedAt);
+}
+
+/** The tutor's verdict on one written answer. Returns false if it was not waiting for marking. */
+export async function markWrittenAnswer(
+  user: SessionUser,
+  attemptId: string,
+  questionId: string,
+  verdict: "correct" | "incorrect",
+  feedback: string,
+): Promise<boolean> {
+  if (!isStaff(user)) return false;
+  const a = await repo().getAttempt(attemptId);
+  const o = a?.outcomes?.find((x) => x.questionId === questionId);
+  if (!a || !o || o.status !== "pending") return false;
+  o.status = verdict;
+  o.feedback = feedback.trim() || undefined;
+  o.markedBy = user.email;
+  o.markedAt = Date.now();
+  a.correct = a.outcomes!.filter((x) => x.status === "correct").length;
+  await repo().updateAttempt(a);
+  return true;
 }

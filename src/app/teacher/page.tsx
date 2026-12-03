@@ -1,13 +1,22 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, PenLine, ShieldCheck } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
 import { getCourseTopicSummaries, getUploadedCount } from "@/lib/data/store";
-import { listCourses } from "@/lib/server/tests";
+import { listCourses, listPendingAnswers } from "@/lib/server/tests";
+import { requireTeacher } from "@/lib/server/auth";
 import { QuestionUpload } from "@/components/teacher/question-upload";
 
-export default function TeacherPage() {
-  const courses = listCourses();
+export default async function TeacherPage() {
+  const user = await requireTeacher();
+  const courses = listCourses(user);
+  // The marking queue must never take the whole studio down: show the count when it loads.
+  const toMark = await listPendingAnswers(user)
+    .then((items) => items.length)
+    .catch((e) => {
+      console.error("Marking queue", e);
+      return null;
+    });
 
   return (
     <div className="space-y-8">
@@ -29,6 +38,23 @@ export default function TeacherPage() {
         </div>
       </Card>
 
+      <Link href="/teacher/marking" className="group block">
+        <Card className="flex items-center gap-4 p-5 transition-shadow group-hover:shadow-md">
+          <PenLine className="h-5 w-5 shrink-0 text-primary" />
+          <div className="flex-1 text-sm">
+            <p className="font-semibold">Written answers to mark</p>
+            <p className="mt-0.5 text-muted-foreground">
+              {toMark === null
+                ? "Open the marking queue."
+                : toMark
+                  ? `${toMark} answer${toMark === 1 ? "" : "s"} waiting for you.`
+                  : "Nothing waiting. Students' written answers appear here after they submit."}
+            </p>
+          </div>
+          <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5" />
+        </Card>
+      </Link>
+
       <section>
         <h2 className="text-lg font-semibold">Courses</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
@@ -37,6 +63,11 @@ export default function TeacherPage() {
               <Card className="h-full p-6 transition-shadow group-hover:shadow-md">
                 <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                   {c.subject}
+                  {c.status === "draft" && (
+                    <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 normal-case tracking-normal text-accent">
+                      Draft: teachers and admins only
+                    </span>
+                  )}
                 </p>
                 <h3 className="mt-1 text-lg font-semibold">{c.title}</h3>
                 <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">

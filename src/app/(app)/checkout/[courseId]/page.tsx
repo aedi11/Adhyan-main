@@ -8,7 +8,7 @@ import { PayButton } from "@/components/tests/pay-button";
 import { requireUser } from "@/lib/server/auth";
 import { getAccess, getCourseOffer, quote, topicTitle, type Quote } from "@/lib/server/tests";
 import type { Plan } from "@/lib/server/repo";
-import { ELL1000_TOPICS } from "@/lib/data/ell1000";
+import { courseBank } from "@/lib/data/courses";
 import { razorpayConfig } from "@/lib/server/razorpay";
 import { cn } from "@/lib/utils";
 
@@ -34,9 +34,10 @@ export default async function CheckoutPage({
 
   const plan: Plan = PLANS.includes(sp.plan as Plan) ? (sp.plan as Plan) : "bundle";
   // Default topic for a single Part Test: the one asked for, else the first not yet owned.
-  const firstFree = ELL1000_TOPICS.find((t) => !access.partAll && !access.topics.has(t.id));
+  const courseTopics = courseBank(courseId)?.topics ?? [];
+  const firstFree = courseTopics.find((t) => !access.partAll && !access.topics.has(t.id));
   const topicId =
-    sp.topic && ELL1000_TOPICS.some((t) => t.id === sp.topic) ? sp.topic : (firstFree?.id ?? ELL1000_TOPICS[0].id);
+    sp.topic && courseTopics.some((t) => t.id === sp.topic) ? sp.topic : (firstFree?.id ?? courseTopics[0]?.id ?? "");
 
   const q = {
     full: quote(offer, access, "full"),
@@ -144,7 +145,7 @@ export default async function CheckoutPage({
             <div className="mt-5">
               <p className="text-sm font-medium">Choose a topic</p>
               <div className="mt-2 grid max-h-80 grid-cols-1 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2">
-                {ELL1000_TOPICS.map((t, i) => {
+                {courseTopics.map((t, i) => {
                   const owned = access.partAll || access.topics.has(t.id);
                   return (
                     <Link
@@ -184,7 +185,7 @@ export default async function CheckoutPage({
           <dl className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between gap-3">
               <dt className="text-muted-foreground">
-                {plan === "part_topic" ? `Part Test: ${topicTitle(topicId)}` : selected.name}
+                {plan === "part_topic" ? `Part Test: ${topicTitle(courseId, topicId)}` : selected.name}
               </dt>
               <dd className="shrink-0">{inr(selected.price)}</dd>
             </div>

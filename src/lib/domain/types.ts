@@ -7,8 +7,9 @@ export type QuestionType =
   | "single" // single correct choice
   | "multiple" // multiple correct choices
   | "integer" // numeric answer
-  | "fill_blank" // short text answer
-  | "true_false";
+  | "fill_blank" // short text answer, matched against the accepted answers
+  | "true_false"
+  | "written"; // a written answer, marked by the tutor
 
 export interface VariableSpec {
   name: string; // e.g. "v"
@@ -48,6 +49,11 @@ export interface AuthoredQuestion {
 
   options?: AuthoredOption[]; // for single / multiple / true_false
   answerValue?: string | number; // for integer / fill_blank (canonical)
+  /** Typed numeric answers: the unit shown beside the box, and an absolute tolerance (±). */
+  answerUnit?: string;
+  tolerance?: number;
+  /** Short answers: every accepted wording (matched ignoring case, spacing and punctuation). */
+  acceptedAnswers?: string[];
 
   variables?: VariableSpec[]; // quantitative parameterization
   answerFormula?: string; // evaluated DETERMINISTICALLY, never by AI
@@ -81,6 +87,9 @@ export interface QuestionVariant {
     optionIds?: string[]; // correct option id(s)
     value?: string | number; // for integer / fill_blank
     unit?: string; // unit for a numeric short answer, e.g. "Ω"
+    tolerance?: number; // absolute ± for a numeric answer; default: the key's own precision
+    accepted?: string[]; // short answers: every accepted wording
+    manual?: boolean; // written answers: marked by the tutor, not automatically
   };
   explanation?: string;
   /** Short-answer unit shown next to the input box (safe to reveal). */

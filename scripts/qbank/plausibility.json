@@ -1,0 +1,83 @@
+{
+  "_about": "Physical-plausibility rules used by `ingest` and `verify`. Values are in SI units. A subject can override or extend any part in its subject.json under \"plausibility\". Range and context findings are warnings (a person must look); law findings are errors (physically impossible).",
+
+  "units": [
+    {"symbols": ["V", "volt", "volts"], "quantity": "voltage", "prefixes": "kMmµ"},
+    {"symbols": ["A", "amp", "amps", "ampere", "amperes"], "quantity": "current", "prefixes": "kmµn"},
+    {"symbols": ["Ω", "ohm", "ohms"], "quantity": "resistance", "prefixes": "kMm"},
+    {"symbols": ["F", "farad", "farads"], "quantity": "capacitance", "prefixes": "mµnp"},
+    {"symbols": ["H", "henry", "henries"], "quantity": "inductance", "prefixes": "mµn"},
+    {"symbols": ["W", "watt", "watts"], "quantity": "power", "prefixes": "kMGm"},
+    {"symbols": ["hp"], "quantity": "power", "factor": 745.7},
+    {"symbols": ["VA"], "quantity": "apparent_power", "prefixes": "kM"},
+    {"symbols": ["VAR", "var", "VAr"], "quantity": "reactive_power", "prefixes": "kM"},
+    {"symbols": ["Hz"], "quantity": "frequency", "prefixes": "kMG"},
+    {"symbols": ["rad/s", "rad/sec"], "quantity": "angular_frequency", "prefixes": "kM"},
+    {"symbols": ["J", "joule", "joules"], "quantity": "energy", "prefixes": "kMmµ"},
+    {"symbols": ["Wh"], "quantity": "energy", "factor": 3600, "prefixes": "kM"},
+    {"symbols": ["C", "coulomb", "coulombs"], "quantity": "charge", "prefixes": "mµnp"},
+    {"symbols": ["Wb"], "quantity": "flux", "prefixes": "mµ"},
+    {"symbols": ["T", "tesla"], "quantity": "flux_density", "prefixes": "mµ"},
+    {"symbols": ["s", "sec", "seconds", "second"], "quantity": "time", "prefixes": "mµn"},
+    {"symbols": ["min", "minutes"], "quantity": "time", "factor": 60},
+    {"symbols": ["hr", "hrs", "hour", "hours"], "quantity": "time", "factor": 3600},
+    {"symbols": ["rpm", "r.p.m."], "quantity": "speed", "factor": 1},
+    {"symbols": ["rps"], "quantity": "speed", "factor": 60},
+    {"symbols": ["N·m", "Nm", "N-m", "N m"], "quantity": "torque", "prefixes": "k"},
+    {"symbols": ["N", "newton", "newtons"], "quantity": "force", "prefixes": "k"},
+    {"symbols": ["S", "mho", "siemens"], "quantity": "conductance", "prefixes": "mµ"},
+    {"symbols": ["AT", "At", "ampere-turns"], "quantity": "mmf", "prefixes": "k"},
+    {"symbols": ["%"], "quantity": "percent", "factor": 1}
+  ],
+
+  "typical_ranges": {
+    "voltage":           {"range": [1e-6, 1.2e6], "shown": "1 µV to 1.2 MV"},
+    "current":           {"range": [1e-9, 1e5],   "shown": "1 nA to 100 kA"},
+    "resistance":        {"range": [1e-4, 1e10],  "shown": "0.1 mΩ to 10 GΩ"},
+    "capacitance":       {"range": [1e-12, 0.1],  "shown": "1 pF to 0.1 F", "why": "farad-sized capacitors are supercapacitors; circuit capacitors are pF to mF"},
+    "inductance":        {"range": [1e-9, 50],    "shown": "1 nH to 50 H"},
+    "power":             {"range": [1e-9, 2e9],   "shown": "1 nW to 2 GW"},
+    "apparent_power":    {"range": [1e-3, 2e9],   "shown": "1 mVA to 2 GVA"},
+    "reactive_power":    {"range": [1e-3, 2e9],   "shown": "1 mVAR to 2 GVAR"},
+    "frequency":         {"range": [1e-2, 3e11],  "shown": "0.01 Hz to 300 GHz"},
+    "angular_frequency": {"range": [1e-2, 2e12],  "shown": "0.01 rad/s to 2 Trad/s"},
+    "energy":            {"range": [1e-12, 1e13], "shown": "1 pJ to 10 TJ"},
+    "charge":            {"range": [1e-15, 1e4],  "shown": "1 fC to 10 kC"},
+    "flux":              {"range": [1e-9, 10],    "shown": "1 nWb to 10 Wb"},
+    "flux_density":      {"range": [1e-9, 3],     "shown": "1 nT to 3 T", "why": "iron saturates near 2 T; more needs special magnets"},
+    "time":              {"range": [1e-12, 1e7],  "shown": "1 ps to about 4 months"},
+    "speed":             {"range": [0.1, 1e5],    "shown": "0.1 to 100,000 rpm"},
+    "torque":            {"range": [1e-6, 1e7],   "shown": "1 µN·m to 10 MN·m"},
+    "force":             {"range": [1e-9, 1e8],   "shown": "1 nN to 100 MN"},
+    "conductance":       {"range": [1e-12, 1e6],  "shown": "1 pS to 1 MS"},
+    "mmf":               {"range": [1e-2, 1e7],   "shown": "0.01 AT to 10 MAT"}
+  },
+
+  "contexts": [
+    {"name": "Household supply voltage",
+     "when": ["household", "domestic", "residential", "home", "homes", "house", "houses", "wall socket", "wall outlet", "socket outlet", "mains"],
+     "quantity": "voltage", "range": [100, 250], "shown": "100 to 250 V",
+     "why": "household supplies are 100 to 240 V worldwide; 230 V in India"},
+    {"name": "Household supply frequency",
+     "when": ["household", "domestic", "residential", "home", "homes", "house", "houses", "wall socket", "wall outlet", "socket outlet", "mains"],
+     "quantity": "frequency", "range": [50, 60], "shown": "50 or 60 Hz",
+     "why": "mains frequency is 50 Hz (India, Europe) or 60 Hz (Americas)"},
+    {"name": "Power-system frequency",
+     "when": ["alternator", "synchronous", "induction motor", "transformer", "grid", "power system"],
+     "quantity": "frequency", "range": [16, 400], "shown": "16 to 400 Hz",
+     "why": "power machines run at 50/60 Hz; 16.7 Hz (railways) and 400 Hz (aircraft) are the extremes"},
+    {"name": "Battery voltage",
+     "when": ["battery", "batteries"],
+     "quantity": "voltage", "range": [0.5, 1000], "shown": "0.5 to 1,000 V",
+     "why": "single cells are 1 to 4 V; electric-vehicle packs reach about 800 V"}
+  ],
+
+  "laws": [
+    {"name": "Efficiency cannot exceed 100%", "asked": ["efficiency"], "percent_range": [0, 100], "fraction_range": [0, 1], "level": "error"},
+    {"name": "Power factor lies between 0 and 1", "asked": ["power factor"], "fraction_range": [0, 1], "level": "error"},
+    {"name": "Slip of a running motor lies between 0 and 1", "asked": ["slip"], "unless": ["backward", "braking", "plugging", "generat"],
+     "percent_range": [0, 100], "fraction_range": [0, 1], "level": "warning"}
+  ],
+
+  "non_negative": ["capacitance", "inductance", "frequency", "angular_frequency", "speed", "time"]
+}

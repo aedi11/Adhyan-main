@@ -17,6 +17,7 @@ const FORMAT_LABEL: Record<string, string> = {
   true_false: "True / False",
   integer: "Numeric answer",
   fill_blank: "Short answer",
+  written: "Written answer",
 };
 
 const PALETTE_STYLE: Record<PaletteState, string> = {
@@ -382,7 +383,10 @@ function QuestionBody({
   answer: SubmittedAnswer | undefined;
   onAnswer: (a: SubmittedAnswer | null) => void;
 }) {
-  const isValue = variant.renderedType === "integer" || variant.renderedType === "fill_blank";
+  const isNumber = variant.renderedType === "integer";
+  const isText = variant.renderedType === "fill_blank";
+  const isWritten = variant.renderedType === "written";
+  const isValue = isNumber || isText;
   const isMultiple = variant.renderedType === "multiple";
   const selected = answer?.kind === "options" ? new Set(answer.optionIds) : new Set<string>();
 
@@ -415,7 +419,24 @@ function QuestionBody({
         />
       )}
 
-      {isValue ? (
+      {isWritten ? (
+        <div className="mt-8">
+          <label htmlFor="written-answer" className="text-sm font-medium">
+            Your answer
+          </label>
+          <textarea
+            id="written-answer"
+            rows={7}
+            placeholder="Write your answer here"
+            value={answer?.kind === "value" ? answer.value : ""}
+            onChange={(e) => onAnswer({ kind: "value", value: e.target.value })}
+            className="mt-2 w-full resize-y rounded-lg border bg-surface px-4 py-3 text-[15px] leading-relaxed outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+          />
+          <p className="mt-2 text-xs text-muted-foreground">
+            Your tutor marks this answer after you submit; your score updates when it is marked.
+          </p>
+        </div>
+      ) : isValue ? (
         <div className="mt-8 max-w-sm">
           <label htmlFor="value-answer" className="text-sm font-medium">
             Your answer
@@ -423,12 +444,12 @@ function QuestionBody({
           <div className="mt-2 flex items-stretch overflow-hidden rounded-lg border bg-surface focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15">
             <input
               id="value-answer"
-              inputMode="decimal"
+              inputMode={isNumber ? "decimal" : "text"}
               autoComplete="off"
-              placeholder="Enter a number"
+              placeholder={isNumber ? "Enter a number" : "Type your answer"}
               value={answer?.kind === "value" ? answer.value : ""}
               onChange={(e) => onAnswer({ kind: "value", value: e.target.value })}
-              className="h-12 min-w-0 flex-1 bg-transparent px-4 text-lg tabular-nums outline-none"
+              className={cn("h-12 min-w-0 flex-1 bg-transparent px-4 text-lg outline-none", isNumber && "tabular-nums")}
             />
             {variant.unit && (
               <span className="flex items-center border-l bg-surface-muted px-4 text-sm text-muted-foreground">
@@ -437,11 +458,16 @@ function QuestionBody({
             )}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Numbers only. Give decimals to 3 places, e.g. 16.667.
+            {isNumber
+              ? "Numbers only. Give decimals to 3 places, e.g. 16.667."
+              : "A word or short phrase. Capital letters and punctuation do not matter."}
           </p>
         </div>
       ) : (
         <div className="mt-8 space-y-3">
+          {isMultiple && (
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">Select all that apply</p>
+          )}
           {variant.options?.map((o, i) => {
             const on = selected.has(o.id);
             return (

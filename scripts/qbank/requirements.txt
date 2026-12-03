@@ -1,0 +1,6 @@
+# Content pipeline (scripts/qbank). Python 3.10 or newer.
+scikit-learn    # similarity model for topic placement and duplicate detection
+pypdf           # reading PDF question papers
+openpyxl        # reading Excel question sets
+Pillow          # figures from Word files
+reportlab       # optional: PDF export of a subject's bank (generators.py build_pdf)

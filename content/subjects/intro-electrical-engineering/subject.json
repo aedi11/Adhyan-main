@@ -1,0 +1,904 @@
+{
+  "id": "intro-electrical-engineering",
+  "title": "Introduction to Electrical Engineering",
+  "subtitle": "NPTEL syllabus · Prof. Bhim Singh, IIT Delhi",
+  "subject": "Electrical Engineering",
+  "description": "Full-length tests across the whole syllabus, plus topic-wise Part Tests: circuit elements, network analysis and theorems, transients, AC and three-phase circuits, electronics, magnetic circuits and electrical machines.",
+  "status": "published",
+  "version": "1.0.0",
+  "id_prefix": "ell",
+  "seed": 1000,
+  "questions_per_topic": 100,
+  "instances_per_question": 5,
+  "tests": {
+    "full_tests": 10,
+    "questions_per_full_test": 100,
+    "full_test_minutes": 120,
+    "part_test_questions": 50,
+    "trial_tests": 2,
+    "trial_questions": 10
+  },
+  "prices": {
+    "full": 1500,
+    "part_topic": 99,
+    "part_pass": 1900,
+    "bundle": 2999,
+    "pass_credit_days": 30
+  },
+  "verification": {
+    "min_questions_per_topic": 100,
+    "min_concepts_per_topic": 4,
+    "max_concept_share": 0.35,
+    "min_syllabus_hits": 2,
+    "require_expert_signoff": false
+  },
+  "topics": [
+    {
+      "id": "t1",
+      "title": "Circuit Elements (R, L, C, Diode)",
+      "blurb": "Linear/non-linear elements, R, L, C and the diode.",
+      "syllabus": [
+        {
+          "item": "Charge, current, voltage, power and energy",
+          "keywords": [
+            "coulomb",
+            "joule",
+            "kwh",
+            "electric charge",
+            "energy consumed",
+            "ampere second"
+          ]
+        },
+        {
+          "item": "Resistors and Ohm's law",
+          "keywords": [
+            "resistor",
+            "ohm"
+          ]
+        },
+        {
+          "item": "Capacitors",
+          "keywords": [
+            "capacitor",
+            "capacitance"
+          ]
+        },
+        {
+          "item": "Inductors",
+          "keywords": [
+            "inductor",
+            "inductance"
+          ]
+        },
+        {
+          "item": "Linear, bilateral, active and passive elements",
+          "keywords": [
+            "linear",
+            "bilateral",
+            "unilateral",
+            "active",
+            "passive"
+          ]
+        },
+        {
+          "item": "The diode as an element",
+          "keywords": [
+            "diode"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "DC Circuit Analysis (KCL, KVL, Mesh & Nodal)",
+      "blurb": "Sources, source transformation, KCL/KVL, mesh and nodal analysis.",
+      "syllabus": [
+        {
+          "item": "Voltage and current division",
+          "keywords": [
+            "divider",
+            "division"
+          ]
+        },
+        {
+          "item": "Source transformation",
+          "keywords": [
+            "source transformation",
+            "equivalent current source",
+            "equivalent voltage source",
+            "converted to"
+          ]
+        },
+        {
+          "item": "Kirchhoff's laws (KCL, KVL)",
+          "keywords": [
+            "kcl",
+            "kvl",
+            "kirchhoff"
+          ]
+        },
+        {
+          "item": "Mesh analysis",
+          "keywords": [
+            "mesh"
+          ]
+        },
+        {
+          "item": "Nodal analysis",
+          "keywords": [
+            "nodal",
+            "node"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Network Theorems",
+      "blurb": "Thevenin, Norton, superposition and maximum power transfer.",
+      "syllabus": [
+        {
+          "item": "Thevenin's theorem",
+          "keywords": [
+            "thevenin",
+            "v_th",
+            "r_th"
+          ]
+        },
+        {
+          "item": "Norton's theorem",
+          "keywords": [
+            "norton"
+          ]
+        },
+        {
+          "item": "Superposition theorem",
+          "keywords": [
+            "superposition"
+          ]
+        },
+        {
+          "item": "Maximum power transfer",
+          "keywords": [
+            "maximum power"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "First-Order Transients (RL, RC)",
+      "blurb": "Natural and step response of RL and RC circuits.",
+      "syllabus": [
+        {
+          "item": "Time constant of RC circuits",
+          "keywords": [
+            "rc circuit",
+            "rc ",
+            "time constant"
+          ]
+        },
+        {
+          "item": "Time constant of RL circuits",
+          "keywords": [
+            "rl circuit",
+            "rl "
+          ]
+        },
+        {
+          "item": "Natural (source-free) response",
+          "keywords": [
+            "decay",
+            "natural",
+            "source-free",
+            "discharging"
+          ]
+        },
+        {
+          "item": "Step response and settling",
+          "keywords": [
+            "step",
+            "charging",
+            "steady",
+            "settl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Second-Order Transients (RLC)",
+      "blurb": "Source-free and step response of series/parallel RLC circuits.",
+      "syllabus": [
+        {
+          "item": "Natural frequency",
+          "keywords": [
+            "natural frequency",
+            "resonant frequency",
+            "ω₀",
+            "ω0"
+          ]
+        },
+        {
+          "item": "Damping factor (series and parallel)",
+          "keywords": [
+            "damping factor",
+            "neper",
+            "α"
+          ]
+        },
+        {
+          "item": "Overdamped, critically damped and underdamped response",
+          "keywords": [
+            "overdamped",
+            "underdamped",
+            "critically damped"
+          ]
+        },
+        {
+          "item": "Damped frequency",
+          "keywords": [
+            "damped frequency",
+            "ω_d",
+            "ωd"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Single-Phase AC Circuits",
+      "blurb": "Sinusoids, phasors, RMS, impedance and AC power.",
+      "syllabus": [
+        {
+          "item": "RMS and peak values",
+          "keywords": [
+            "rms",
+            "peak"
+          ]
+        },
+        {
+          "item": "Reactance of L and C",
+          "keywords": [
+            "reactance"
+          ]
+        },
+        {
+          "item": "Impedance",
+          "keywords": [
+            "impedance"
+          ]
+        },
+        {
+          "item": "Phasors and phase angle",
+          "keywords": [
+            "phasor",
+            "phase",
+            "lead",
+            "lag"
+          ]
+        },
+        {
+          "item": "AC power and power factor",
+          "keywords": [
+            "power factor",
+            "active power",
+            "reactive power",
+            "apparent power"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Resonance in AC Circuits",
+      "blurb": "Series and parallel resonance, Q factor and bandwidth.",
+      "syllabus": [
+        {
+          "item": "Resonant frequency",
+          "keywords": [
+            "resonant frequency",
+            "resonance"
+          ]
+        },
+        {
+          "item": "Quality factor",
+          "keywords": [
+            "quality factor",
+            "q factor",
+            "q-factor"
+          ]
+        },
+        {
+          "item": "Bandwidth and half-power frequencies",
+          "keywords": [
+            "bandwidth",
+            "half-power"
+          ]
+        },
+        {
+          "item": "Series resonance",
+          "keywords": [
+            "series"
+          ]
+        },
+        {
+          "item": "Parallel resonance",
+          "keywords": [
+            "parallel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t8",
+      "title": "Three-Phase AC Circuits",
+      "blurb": "Star/delta connections, line and phase quantities, three-phase power.",
+      "syllabus": [
+        {
+          "item": "Star connection: line and phase quantities",
+          "keywords": [
+            "star"
+          ]
+        },
+        {
+          "item": "Delta connection: line and phase quantities",
+          "keywords": [
+            "delta"
+          ]
+        },
+        {
+          "item": "Three-phase power",
+          "keywords": [
+            "power"
+          ]
+        },
+        {
+          "item": "Two-wattmeter method",
+          "keywords": [
+            "wattmeter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t9",
+      "title": "Diode Circuits (Rectifiers, Clippers, Clampers)",
+      "blurb": "Half-wave, full-wave and bridge rectifiers, clippers and clampers.",
+      "syllabus": [
+        {
+          "item": "Half-wave rectifier",
+          "keywords": [
+            "half-wave"
+          ]
+        },
+        {
+          "item": "Full-wave rectifier",
+          "keywords": [
+            "full-wave"
+          ]
+        },
+        {
+          "item": "Bridge rectifier",
+          "keywords": [
+            "bridge"
+          ]
+        },
+        {
+          "item": "Peak inverse voltage",
+          "keywords": [
+            "piv",
+            "peak inverse"
+          ]
+        },
+        {
+          "item": "Clippers",
+          "keywords": [
+            "clipper",
+            "clip"
+          ]
+        },
+        {
+          "item": "Clampers",
+          "keywords": [
+            "clamper",
+            "clamp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "title": "Two-Port Networks",
+      "blurb": "Z, Y, hybrid and ABCD parameters; reciprocity and symmetry.",
+      "syllabus": [
+        {
+          "item": "Z (impedance) parameters",
+          "keywords": [
+            "z₁",
+            "z₂",
+            "z-parameter",
+            "z parameter",
+            "impedance parameter"
+          ]
+        },
+        {
+          "item": "Y (admittance) parameters",
+          "keywords": [
+            "y₁",
+            "y₂",
+            "y-parameter",
+            "y parameter",
+            "admittance"
+          ]
+        },
+        {
+          "item": "Hybrid (h) parameters",
+          "keywords": [
+            "hybrid",
+            "h-parameter",
+            "h parameter"
+          ]
+        },
+        {
+          "item": "ABCD (transmission) parameters",
+          "keywords": [
+            "abcd",
+            "transmission"
+          ]
+        },
+        {
+          "item": "Reciprocity and symmetry",
+          "keywords": [
+            "reciproc",
+            "symmetr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t11",
+      "title": "Bipolar Junction Transistor (BJT)",
+      "blurb": "BJT construction, configurations, biasing and characteristics.",
+      "syllabus": [
+        {
+          "item": "Current gains α and β",
+          "keywords": [
+            "α",
+            "β"
+          ]
+        },
+        {
+          "item": "Terminal currents (I_E, I_C, I_B)",
+          "keywords": [
+            "i_e",
+            "i_c",
+            "i_b",
+            "emitter current",
+            "collector current",
+            "base current"
+          ]
+        },
+        {
+          "item": "Configurations (CE, CB, CC)",
+          "keywords": [
+            "common-emitter",
+            "common emitter",
+            "common-base",
+            "common base",
+            "common-collector",
+            "common collector",
+            "configuration"
+          ]
+        },
+        {
+          "item": "Biasing and regions of operation",
+          "keywords": [
+            "bias",
+            "saturation",
+            "cut-off",
+            "cutoff",
+            "active region"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t12",
+      "title": "Operational Amplifiers",
+      "blurb": "Ideal op-amp, inverting/non-inverting, summing and integrator circuits.",
+      "syllabus": [
+        {
+          "item": "Ideal op-amp properties",
+          "keywords": [
+            "ideal op-amp",
+            "ideal op amp",
+            "virtual"
+          ]
+        },
+        {
+          "item": "Inverting amplifier",
+          "keywords": [
+            "inverting"
+          ]
+        },
+        {
+          "item": "Non-inverting amplifier",
+          "keywords": [
+            "non-inverting"
+          ]
+        },
+        {
+          "item": "Summing amplifier",
+          "keywords": [
+            "summing"
+          ]
+        },
+        {
+          "item": "Differential amplifier and CMRR",
+          "keywords": [
+            "differential",
+            "difference amplifier",
+            "cmrr"
+          ]
+        },
+        {
+          "item": "Integrator and differentiator",
+          "keywords": [
+            "integrator",
+            "differentiator"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t13",
+      "title": "Digital Circuits",
+      "blurb": "Logic gates, Boolean algebra, number systems and K-maps.",
+      "syllabus": [
+        {
+          "item": "Number systems and conversions",
+          "keywords": [
+            "binary",
+            "hexadecimal",
+            "decimal",
+            "octal"
+          ]
+        },
+        {
+          "item": "Logic gates",
+          "keywords": [
+            "gate"
+          ]
+        },
+        {
+          "item": "Boolean algebra",
+          "keywords": [
+            "boolean",
+            "de morgan",
+            "minterm"
+          ]
+        },
+        {
+          "item": "Karnaugh maps",
+          "keywords": [
+            "k-map",
+            "karnaugh"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t14",
+      "title": "Magnetic Circuits",
+      "blurb": "MMF, reluctance, flux density and the B-H curve.",
+      "syllabus": [
+        {
+          "item": "Magnetomotive force",
+          "keywords": [
+            "mmf",
+            "magnetomotive"
+          ]
+        },
+        {
+          "item": "Magnetic field strength",
+          "keywords": [
+            "field strength",
+            "magnetising force",
+            "magnetizing force"
+          ]
+        },
+        {
+          "item": "Flux and flux density",
+          "keywords": [
+            "flux"
+          ]
+        },
+        {
+          "item": "Reluctance",
+          "keywords": [
+            "reluctance"
+          ]
+        },
+        {
+          "item": "B-H curve and hysteresis",
+          "keywords": [
+            "b-h",
+            "b–h",
+            "hysteresis",
+            "saturation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t15",
+      "title": "Transformers",
+      "blurb": "EMF equation, losses, efficiency, regulation and testing.",
+      "syllabus": [
+        {
+          "item": "Turns ratio (voltage and current)",
+          "keywords": [
+            "turns",
+            "transformer",
+            "primary",
+            "secondary",
+            "turns ratio"
+          ]
+        },
+        {
+          "item": "EMF equation",
+          "keywords": [
+            "emf"
+          ]
+        },
+        {
+          "item": "Losses",
+          "keywords": [
+            "loss"
+          ]
+        },
+        {
+          "item": "Efficiency",
+          "keywords": [
+            "efficiency"
+          ]
+        },
+        {
+          "item": "Voltage regulation",
+          "keywords": [
+            "regulation"
+          ]
+        },
+        {
+          "item": "Open-circuit and short-circuit tests",
+          "keywords": [
+            "open-circuit",
+            "short-circuit",
+            "open circuit test",
+            "short circuit test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t16",
+      "title": "Electromechanical Energy Conversion",
+      "blurb": "Field energy, coenergy, force of alignment and energy balance.",
+      "syllabus": [
+        {
+          "item": "Field energy",
+          "keywords": [
+            "energy stored",
+            "field energy"
+          ]
+        },
+        {
+          "item": "Coenergy",
+          "keywords": [
+            "coenergy",
+            "co-energy"
+          ]
+        },
+        {
+          "item": "Force and torque of alignment",
+          "keywords": [
+            "force",
+            "torque"
+          ]
+        },
+        {
+          "item": "Energy balance and mechanical power",
+          "keywords": [
+            "energy balance",
+            "mechanical power",
+            "power"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t17",
+      "title": "DC Machines",
+      "blurb": "EMF and torque equations, characteristics and speed control.",
+      "syllabus": [
+        {
+          "item": "EMF equation",
+          "keywords": [
+            "emf"
+          ]
+        },
+        {
+          "item": "Torque equation",
+          "keywords": [
+            "torque"
+          ]
+        },
+        {
+          "item": "Back EMF in motors",
+          "keywords": [
+            "back emf"
+          ]
+        },
+        {
+          "item": "Shunt and series field",
+          "keywords": [
+            "shunt",
+            "series"
+          ]
+        },
+        {
+          "item": "Speed control",
+          "keywords": [
+            "speed control",
+            "speed of a dc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t18",
+      "title": "Three-Phase Induction Motor",
+      "blurb": "Rotating field, slip, rotor frequency, torque and starting.",
+      "syllabus": [
+        {
+          "item": "Synchronous speed and rotating field",
+          "keywords": [
+            "synchronous speed",
+            "rotating"
+          ]
+        },
+        {
+          "item": "Slip",
+          "keywords": [
+            "slip"
+          ]
+        },
+        {
+          "item": "Rotor frequency",
+          "keywords": [
+            "rotor frequency"
+          ]
+        },
+        {
+          "item": "Rotor copper loss and mechanical power",
+          "keywords": [
+            "copper loss",
+            "mechanical power"
+          ]
+        },
+        {
+          "item": "Torque and starting",
+          "keywords": [
+            "torque",
+            "start"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t19",
+      "title": "Single-Phase Induction Motor",
+      "blurb": "Double revolving field theory and starting methods.",
+      "syllabus": [
+        {
+          "item": "Double revolving field theory",
+          "keywords": [
+            "double revolving",
+            "double-revolving",
+            "forward",
+            "backward"
+          ]
+        },
+        {
+          "item": "Slip with respect to forward and backward fields",
+          "keywords": [
+            "slip"
+          ]
+        },
+        {
+          "item": "Starting methods (split-phase, capacitor)",
+          "keywords": [
+            "capacitor",
+            "split-phase",
+            "split phase",
+            "start"
+          ]
+        },
+        {
+          "item": "Synchronous speed",
+          "keywords": [
+            "synchronous speed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t20",
+      "title": "Synchronous Machines",
+      "blurb": "Synchronous speed, excitation, V-curves and regulation.",
+      "syllabus": [
+        {
+          "item": "Synchronous speed, poles and frequency",
+          "keywords": [
+            "synchronous speed",
+            "poles",
+            "frequency"
+          ]
+        },
+        {
+          "item": "Generated EMF of an alternator",
+          "keywords": [
+            "emf"
+          ]
+        },
+        {
+          "item": "Excitation and V-curves",
+          "keywords": [
+            "excit",
+            "v-curve",
+            "v curve"
+          ]
+        },
+        {
+          "item": "Voltage regulation",
+          "keywords": [
+            "regulation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t21",
+      "title": "Star-Delta Transformation & Equivalent Resistance",
+      "blurb": "Star-delta conversion, equivalent resistance and Wheatstone bridge.",
+      "syllabus": [
+        {
+          "item": "Delta to star conversion",
+          "keywords": [
+            "delta"
+          ]
+        },
+        {
+          "item": "Star to delta conversion",
+          "keywords": [
+            "star"
+          ]
+        },
+        {
+          "item": "Equivalent resistance of networks",
+          "keywords": [
+            "equivalent resistance"
+          ]
+        },
+        {
+          "item": "Wheatstone bridge",
+          "keywords": [
+            "wheatstone",
+            "bridge"
+          ]
+        }
+      ]
+    }
+  ]
+}

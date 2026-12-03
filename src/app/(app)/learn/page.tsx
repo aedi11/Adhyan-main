@@ -9,7 +9,7 @@ import { listCourses, listTests } from "@/lib/server/tests";
 export default async function CoursesPage() {
   const user = await requireUser();
   const courses = await Promise.all(
-    listCourses().map(async (c) => ({ c, listing: (await listTests(user, c.id))! })),
+    listCourses(user).map(async (c) => ({ c, listing: (await listTests(user, c.id))! })),
   );
 
   return (
